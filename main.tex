@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,letterpaper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp Additive Constants for Prefix Matrix Factorizations and Triangular Truncation},pdfauthor={Zhonghan Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eul}{\gamma_{\mathrm E}}
+\newcommand{\T}{^{\mathsf T}}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2em}Sharp Additive Constants for Prefix Matrix\\ Factorizations and Triangular Truncation}
+\author{Zhonghan Wang}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+For the lower triangular matrix of ones, consider factorizations that minimize
+the largest column norm of the right factor times either the largest or the
+root mean square row norm of the left factor. We show that both optima exceed
+the normalized nuclear norm by $\Theta(1/\ln n)$. In particular, their common
+additive constant after subtracting $(\ln n)/\pi$ is
+$(\eul+\ln(16/\pi))/\pi$, where $\eul$ is Euler's constant.
+The lower bound uses the variance of the diagonal of the positive polar factor.
+For the upper bound we rescale a central block of a singular value factorization
+and use the resulting pointwise savings to pay for an exact correction.
+Both factors can be taken lower triangular for a known horizon.
+The same expansion holds for the operator norm of triangular truncation
+on matrices with the spectral norm.
+\end{abstract}
+
+\section{Two costs of computing prefix sums}
+Let $T_n=(\ind_{\{i\ge j\}})_{i,j=1}^n$. For a factorization $T_n=LR$
+over $\R$, write $r(L)=\max_i\norm{L_{i,:}}_2$ and
+$c(R)=\max_j\norm{R_{:,j}}_2$. Allowing any finite inner dimension, define
+\[
+ \gamma_2(T_n)=\inf_{LR=T_n} r(L)c(R),\qquad
+ \gamma_F(T_n)=\inf_{LR=T_n}\frac{\norm{L}_F}{\sqrt n}c(R).
+\]
+These are the normalizations used for continual counting in
+\cite[Eq.~(3)]{nsr}. For example, adding independent centered noise of variance
+$c(R)^2$ to the coordinates of $Rx$ gives output noise covariance
+$c(R)^2LL\T$ after applying $L$. The two costs measure the largest
+coordinate standard deviation and the square root of the mean coordinate
+variance. Neither takes the expectation of a maximum along a sample path.
+
+Set $\mu_n=\norm{T_n}_*/n$, where the nuclear norm sums the singular values,
+and let $A_n=(\ln n+\eul+\ln(16/\pi))/\pi$. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c,C>0$ such that, for all sufficiently large $n$,
+\[
+ \mu_n+\frac{c}{\ln n}\ \le\ \gamma_F(T_n)\ \le\ \gamma_2(T_n)
+ \ \le\ \mu_n+\frac{C}{\ln n}.
+\]
+For $s\in\{2,F\}$ this gives $\gamma_s(T_n)=A_n+\Theta(1/\ln n)$.
+One pair of square lower triangular factors attains both upper bounds.
+\end{theorem}
+
+\noindent
+The single construction provides upper bounds for both costs. We do not
+determine a limiting coefficient for the remainder or exact finite optima.
+
+\paragraph{Comparison with earlier bounds.}
+Lower triangular factorizations support online evaluation of the matrix
+mechanism \cite{fhu}. Henzinger, Kalinin and Upadhyay
+\cite[Theorem~1 and Tables~1--2]{nsr} obtained the lower constant in
+Table~\ref{tab:constants} and analyzed a normalized square root (NSR)
+factorization. The normalized nuclear norm already gives the displayed lower
+constant. We match it from above and quantify the strictly positive excess
+over $\mu_n$ on both sides.
+
+\begin{table}[ht]
+\centering
+\caption{Constant terms after removing $(\ln n)/\pi$. The middle column
+gives the earlier explicit upper bounds.}\label{tab:constants}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cost & Lower bound \cite{nsr} & NSR bound \cite{nsr} & Optimum here\\
+\midrule
+$\gamma_2$ & $(\eul+\ln(16/\pi))/\pi$ & $(\eul+\ln 8)/\pi$ & $0.701897\ldots$\\
+$\gamma_F$ & $(\eul+\ln(16/\pi))/\pi$ & $(\eul+\ln16-1)/\pi$ & $0.701897\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A second interpretation comes from triangular truncation. Mathias
+\cite{mathias} and Zhou \cite{zhou} studied the operator norm of this Schur
+multiplier. The cosecant lower bound for strict truncation in
+\cite[p.~643]{zhou} equals $(n-1)\mu_{n-1}/n$ and already has the same additive constant. The new
+upper estimate and the order of the remainder transfer by the classical
+factorization theorem for Schur multipliers (Corollary~\ref{cor:schur}).
+
+\paragraph{Proof strategy.}
+The singular value factorization assigns different squared lengths to the
+rows and columns. Their averages agree, but a column-weighted trace test
+detects a variance that stays bounded away from zero. This gives the lower
+bound even for the mean cost. For the upper bound the key is that a large
+row comes with a small column at the same index. Away from the endpoints
+their average is nearly constant. A diagonal change of scale reduces the
+two lengths together but distorts the product. We write that distortion as
+two positive-part kernels. The correction must fit the remaining budget at
+each individual index, including those where the imbalance is large.
+
+\section{The singular value factors}
+For an ambient dimension $N$ put $H=2N+1$ and $\theta_k=(2k-1)\pi/H$,
+$1\le k\le N$. Define
+\[
+ U_{ik}=\frac{2\sin(i\theta_k)}{\sqrt H},\quad
+ V_{ik}=\frac{2\cos((i-1/2)\theta_k)}{\sqrt H},\quad
+ \sigma_k=\frac1{2\sin(\theta_k/2)},\quad \Sigma=\diag(\sigma_k).
+\]
+Then $T_N=U\Sigma V\T$ is a singular value decomposition. Indeed, summing
+the trigonometric progressions and using $\cos(H\theta_k/2)=0$ gives
+\[
+ \sum_{j=1}^i\cos((j-1/2)\theta_k)=\sigma_k\sin(i\theta_k),\qquad
+ \sum_{i=j}^N\sin(i\theta_k)=\sigma_k\cos((j-1/2)\theta_k).
+\]
+Thus $T_NV=U\Sigma$ and $T_N\T U=V\Sigma$. The columns of $V$ are
+orthogonal since they correspond to distinct eigenvalues of $T_N\T T_N$,
+and $\sum_{j=1}^N\cos^2((j-1/2)\theta_k)=N/2+\sin(2N\theta_k)/(4\sin\theta_k)=H/4$.
+Consequently $V$ and $U=T_NV\Sigma^{-1}$ are orthogonal.
+
+\paragraph{The reference value.}
+Write $x_k=(k-1/2)\pi/H$ and $g(x)=\csc x-1/x$, with $g(0)=0$. Then
+\[
+ \mu_N=\frac{H}{2\pi N}\sum_{k=1}^N\frac1{k-1/2}
+       +\frac1{2N}\sum_{k=1}^N g(x_k).
+\]
+The first sum is twice the $2N$-th harmonic number minus the $N$-th,
+hence equals $\ln N+\eul+2\ln 2+O(N^{-1})$. The second term is a
+midpoint sum with spacing $\pi/H$ and a missing terminal interval of length
+$\pi/(2H)$. Since $g$ is continuously differentiable on $[0,\pi/2]$,
+this term equals
+$\pi^{-1}\int_0^{\pi/2}g(x)\,dx+O(N^{-1})$.
+The antiderivative $\ln(\tan(x/2)/x)$ has endpoint values
+$\ln(1/2)$ and $\ln(2/\pi)$. It follows that
+\begin{equation}\label{eq:mu}
+ \mu_N=A_N+O((\ln N)/N).
+\end{equation}
+
+\begin{lemma}\label{lem:profile}
+Let $a_i$ be the squared length of row $i$ of $U\sqrt\Sigma$, and $b_i$
+that of column $i$ of $\sqrt\Sigma V\T$. Then $b_i=a_{N+1-i}$. With $a_0=0$,
+\begin{align}
+ \frac{a_i+b_i}{2}&=\frac{2N}{H}\mu_N+\frac{S(2i-1/2)}H,
+ & S(t)&=\frac{\sin^2(N\pi t/H)}{\sin(\pi t/H)},\label{eq:pair}\\
+ a_i-a_{i-1}&=\frac{\csc((2i-1/2)\pi/H)+\csc((2i-3/2)\pi/H)}H
+ \ \ge\ \frac2H. \label{eq:slope}
+\end{align}
+\end{lemma}
+\begin{proof}
+Reflection follows from $\sin((N+1-i)\theta_k)=(-1)^{k-1}\cos((i-1/2)\theta_k)$.
+The imaginary part of the geometric sum gives
+$\sum_{k=1}^N\sin(t\theta_k)=S(t)$ for $0<t<H$.
+Expanding $\sin^2(i\theta_k)+\cos^2((i-1/2)\theta_k)$ and using
+$\sigma_k\sin(\theta_k/2)=1/2$ gives \eqref{eq:pair}. Likewise
+\[
+ a_i-a_{i-1}
+ =\frac4H\sum_{k=1}^N\sin((2i-1)\theta_k)\cos(\theta_k/2)
+ =\frac2H\big(S(2i-1/2)+S(2i-3/2)\big).
+\]
+Since $2N=H-1$, the two values of $2S(t)$ in order are
+$\csc(\pi t/H)+1$ and $\csc(\pi t/H)-1$. Both angles are in $(0,\pi)$.
+\end{proof}
+
+\section{A lower bound from the diagonal}
+Take $N=n$ and $Q=UV\T$. The diagonal of $Q\T T_n=V\Sigma V\T$ is $b$.
+For any factorization and any unit vector $w\in\R^n$, Frobenius
+Cauchy--Schwarz gives
+\[
+ b\T w=\tr(Q\T LR\diag(w))
+ \le \norm{Q\T L}_F\norm{R\diag(w)}_F
+ \le \norm{L}_F c(R).
+\]
+The uniform choice gives $\mu_n$ after division by $\sqrt n$.
+Choosing $w=b/\norm b_2$ instead and using $\sum_j b_j=n\mu_n$ yields
+\begin{align}
+ \gamma_F(T_n)^2
+ &\ge \frac1n\sum_{j=1}^n b_j^2
+ =\mu_n^2+\frac1{2n^2}\sum_{i,j=1}^n(b_i-b_j)^2 \notag\\
+ &\ge \mu_n^2+\frac{n^2-1}{3(2n+1)^2}. \label{eq:variance}
+\end{align}
+Indeed, reflection and \eqref{eq:slope} give
+$|b_i-b_j|\ge 2|i-j|/(2n+1)$, and
+$\sum_{i,j}(i-j)^2=n^2(n^2-1)/6$.
+The last summand of \eqref{eq:variance} tends to $1/12$.
+Rationalizing the difference of square roots and applying \eqref{eq:mu}
+gives $\gamma_F(T_n)-\mu_n=\Omega(1/\ln n)$.
+The root mean square is at most the maximum, so $\gamma_F\le\gamma_2$.
+
+\section{An exact correction with pointwise norm bounds}
+We prove the following finite upper bound. The padding $m$ may be chosen
+after the bound has been established.
+\begin{lemma}\label{lem:upper}
+For integers $n,m\ge1$, let $N=n+2m$ and $W=\mu_N+1/(4m)$. There exists a
+factorization $T_n=LR$ with
+\[
+ r(L)^2\le W+24/W,\qquad c(R)^2\le W+6/W.
+\]
+\end{lemma}
+\begin{proof}
+Take the rows of $U\sqrt\Sigma$ and columns of $\sqrt\Sigma V\T$ indexed
+by $m+1,\ldots,m+n$, calling the resulting factors $B,C$. Their product
+is $T_n$. For $0<t<H$, concavity of sine on $[0,\pi]$ implies
+$0\le S(t)\le H/(2\min(t,H-t))$.
+For $i=m+r$, $1\le r\le n$, the argument $2i-1/2$ is at distance
+at least $2m+1/2$ from both endpoints. Equation~\eqref{eq:pair} gives
+$(a_i+b_i)/2\le W$. Put
+\[
+ h_r=(a_{m+r}-b_{m+r})/2,\qquad d_r=1+h_r/(2W),\qquad D=\diag(d_r).
+\]
+Then $h_r$ is nondecreasing by Lemma~\ref{lem:profile}, $|h_r|\le W$
+and $1/2\le d_r\le 3/2$. The scaled factors $D^{-1}B,CD$ multiply
+to $D^{-1}T_n D$. At index $r$, suppressing the subscripts on $h,d$,
+their squared lengths satisfy
+\begin{align}
+ a_{m+r}/d^2 &\le (W+h)/d^2=W-h^2/(4Wd^2),\label{eq:sl}\\
+ b_{m+r}d^2 &\le (W-h)d^2=W-3h^2/(4W)-h^3/(4W^2).\label{eq:sr}
+\end{align}
+The equalities hold throughout $|h|\le W$.
+
+\paragraph{Factoring the residual.}
+Write $x_+=\max(x,0)$ and $x_-=\max(-x,0)$. Since $h_i$ is nondecreasing,
+\begin{equation}\label{eq:delta}
+ (T_n-D^{-1}T_n D)_{ij}
+ =\frac{(h_i-h_j)_+}{2Wd_i}
+ =\frac{((h_i)_+-(h_j)_+)_++((h_j)_--(h_i)_-)_+}{2Wd_i}.
+\end{equation}
+The first equality follows by considering $i\ge j$ and $i<j$ separately.
+For the second, on $h_i\ge h_j$ the two summands add to $h_i-h_j$,
+and otherwise they both vanish.
+
+For $x,y\ge0$ set $q(x)=x/(4+x)$. Cross multiplication gives
+\begin{equation}\label{eq:kernel}
+ (x-y)_+=\frac{(4+x)(4+y)}4
+ \int_0^1 \ind_{\{s<q(x)\}}\ind_{\{s\ge q(y)\}}\,ds .
+\end{equation}
+Use two orthogonal copies of the step functions on $[0,1]$.
+In the first, the row and column functions are respectively
+$\ind_{\{s<q((h_i)_+)\}}$ and $\ind_{\{s\ge q((h_j)_+)\}}$.
+In the second, reverse the inequalities, using
+$\ind_{\{s\ge q((h_i)_-)\}}$ and $\ind_{\{s<q((h_j)_-)\}}$.
+In each copy multiply the row by $(4+(h_i)_\pm)/(d_i\sqrt{8W})$
+and the column by $(4+(h_j)_\pm)/\sqrt{8W}$, taking the corresponding sign.
+Their inner products sum to \eqref{eq:delta} by \eqref{eq:kernel}.
+This is a finite factorization: partition at all the distinct breakpoints
+and replace each function by its values on the intervals times the square
+roots of their lengths.
+
+\paragraph{Norm of the correction.}
+Each indicator has squared norm at most one. Since
+$16+(4+|h|)^2\le48+2h^2$ by $(4-|h|)^2\ge0$, the correction adds at
+most $(48+2h^2)/(8Wd^2)$ to the squared row length and
+$(48+2h^2)/(8W)$ to the squared column length. Concatenate the scaled
+factors and the correction in disjoint coordinates. Their products add to
+$T_n$, and \eqref{eq:sl}--\eqref{eq:sr} give
+\begin{align*}
+ \frac{W+h}{d^2}+\frac{48+2h^2}{8Wd^2}
+ &= W+\frac6{Wd^2}\ \le W+\frac{24}W,\\
+ (W-h)d^2+\frac{48+2h^2}{8W}
+ &= W+\frac6W-\frac{h^2(2+h/W)}{4W}\ \le W+\frac6W .
+\end{align*}
+The last inequality uses $2+h/W\ge1$.
+\end{proof}
+
+For $n\ge2$ choose $m=\lceil\ln n\rceil$. Since $\ln(N/n)=O((\ln n)/n)$,
+\eqref{eq:mu} gives $W=\mu_n+O(1/\ln n)$ and $W\sim(\ln n)/\pi$. Thus
+\[
+ \gamma_2(T_n)\le\sqrt{(W+24/W)(W+6/W)}
+ \le W+15/W=\mu_n+O(1/\ln n).
+\]
+Together with \eqref{eq:variance} and $(\ln n)/n=o(1/\ln n)$, this proves
+both asymptotic statements in Theorem~\ref{thm:main}.
+
+\section{Causal factors and triangular truncation}
+\paragraph{Known horizon.}
+For any $T_n=LR$, the columns of $R$ are independent. Orthogonalize them
+from the last to the first, keeping the original index order, to obtain
+$R=JC$ with $J\T J=I_n$ and $C$ invertible lower triangular.
+Then $LJ=T_n C^{-1}$ is also lower triangular. Each column of $C$
+has its original norm, and $\norm{xJ}_2^2=xJJ\T x\T\le\norm{x}_2^2$
+for each row $x$ of $L$. This proves the last part of
+Theorem~\ref{thm:main}. For a known horizon, both multiplications can be
+performed causally. The argument gives no uniform memory bound as $n$ grows.
+
+\begin{corollary}\label{cor:schur}
+On complex $n\times n$ matrices equipped with the spectral norm, let
+$P_n(X)=T_n\circ X$ denote entrywise lower triangular truncation,
+including the diagonal, and let $P_n^{<}$ omit the diagonal. Then
+\[
+ \norm{P_n}=\gamma_2(T_n)=A_n+\Theta(1/\ln n),\qquad
+ \norm{P_n^{<}}=A_n+\Theta(1/\ln n).
+\]
+\end{corollary}
+\begin{proof}
+The Schur multiplier theorem \cite[Theorem~1.1]{dd}, by rescaling, identifies
+the induced norm with the infimum of the products of the maximal vector
+lengths in representations $(T_n)_{ij}=\langle u_i,v_j\rangle$.
+Only the span of $2n$ vectors is needed. For a real mask, concatenating the
+real and imaginary parts of each vector preserves its norm and takes
+the real part of each inner product, leaving the entries unchanged.
+Conversely a real representation is also complex. This proves the first
+equality. For $n\ge2$ extract rows $2,\ldots,n$ and columns $1,\ldots,n-1$.
+Strict truncation acts on this block by $P_{n-1}$ and gives zero elsewhere.
+Extraction is contractive and zero extension is isometric, giving both norm
+inequalities and hence equality with $\norm{P_{n-1}}$.
+Finally $A_{n-1}-A_n=O(1/n)$.
+\end{proof}
+
+\section{Finite horizons}
+The bounds concern the optima over factorizations. They do not imply that the
+displayed construction improves on NSR at practical sizes. We give a
+small deterministic comparison, reporting the costs before squaring.
+For NSR we use the lower triangular Toeplitz square root $M$ with subdiagonal
+coefficients $4^{-k}\binom{2k}{k}$, $k\ge0$. Thus $M^2=T_n$ by the series
+for $(1-z)^{-1/2}$. Normalize the columns of $M$ to obtain $R$, and set
+$L=T_nR^{-1}$.
+
+As a second comparison, use the central block with
+$m=\lceil n/\sqrt{\ln n}\rceil$ and $d_i=\sqrt{a_{m+i}/\mu_N}$.
+This scale is nondecreasing. Correct $D^{-1}T_nD$ by summing rectangles
+$\ind_{\{i>r\}}\ind_{\{j\le r\}}(d_{r+1}-d_r)/d_i$, $1\le r<n$.
+The sum telescopes. Balance the scaled block and each nonzero rectangle
+separately by making its maximal row and column lengths equal, then
+concatenate. For both block constructions we apply reverse orthogonalization.
+
+\begin{table}[ht]
+\centering
+\caption{Maximum and root mean square costs at $n=1024$, rounded to six
+decimal places. No parameters were tuned.}\label{tab:finite}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Factorization & Maximum & Root mean square\\
+\midrule
+NSR \cite{nsr} & 3.080744 & 2.991357\\
+Rectangle correction & 3.106408 & 3.039374\\
+Lemma~\ref{lem:upper}, $m=\lceil\ln n\rceil$ & 3.248998 & 3.177098\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:finite} reports the largest size. NSR gave smaller values in all 28 comparisons across the two costs, two
+constructions and seven sizes $4,16,64,128,256,512,1024$.
+These tests compare specific feasible factorizations.
+They leave open whether one can realize the asymptotic bound with good
+performance at moderate sizes. Our result concerns a fixed horizon and two
+matrix costs. It gives no optimality claim over general private mechanisms.
+
+\section*{Author contributions and AI use}
+Zhonghan Wang directed the research, set the objectives and verification criteria, and takes responsibility for the manuscript. OpenAI Codex assisted with the derivations, computational checks, literature review and drafting. Google Gemini provided a separate review of the main proof.
+\begin{thebibliography}{9}
+\bibitem{dd}
+K.~R. Davidson and A.~P. Donsig.
+\href{https://arxiv.org/abs/math/0506073}{Norms of Schur multipliers}.
+arXiv:math/0506073, 2005.
+\bibitem{fhu}
+H.~Fichtenberger, M.~Henzinger and J.~Upadhyay.
+\href{https://proceedings.mlr.press/v202/fichtenberger23a.html}{Constant matters:
+Fine-grained error bound on differentially private continual observation}.
+In \emph{ICML}, PMLR 202, 10072--10092, 2023.
+\bibitem{nsr}
+M.~Henzinger, N.~P. Kalinin and J.~Upadhyay.
+\href{https://arxiv.org/abs/2509.14334}{Normalized square root:
+Sharper matrix factorization bounds for differentially private continual
+counting}. arXiv:2509.14334, 2025. Extended abstract in
+\href{https://doi.org/10.4230/LIPIcs.FORC.2026.5}{\emph{FORC} 2026}, article 5.
+\bibitem{mathias}
+R.~Mathias.
+\href{https://doi.org/10.1137/0614080}{The Hadamard operator norm of a
+circulant and applications}. \emph{SIAM J. Matrix Anal. Appl.}
+14, 1152--1167, 1993.
+\bibitem{zhou}
+W.~Zhou.
+\href{https://doi.org/10.1002/nla.2045}{Triangular truncation and its extremal matrices}.
+\emph{Numer. Linear Algebra Appl.} 23, 642--655, 2016.
+\end{thebibliography}
+\end{document}
