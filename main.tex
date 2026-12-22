@@ -19,23 +19,25 @@
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2em}Sharp Additive Constants for Prefix Matrix\\ Factorizations and Triangular Truncation}
 \author{Zhonghan Wang}
-\date{}
+\date{Draft revision: December 22, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.7em}
 \begin{abstract}
 For the lower triangular matrix of ones, consider factorizations that minimize
 the largest column norm of the right factor times either the largest or the
-root mean square row norm of the left factor. We show that both optima exceed
-the normalized nuclear norm by $\Theta(1/\ln n)$. In particular, their common
-additive constant after subtracting $(\ln n)/\pi$ is
-$(\eul+\ln(16/\pi))/\pi$, where $\eul$ is Euler's constant.
-The lower bound uses the variance of the diagonal of the positive polar factor.
-For the upper bound we rescale a central block of a singular value factorization
-and use the resulting pointwise savings to pay for an exact correction.
-Both factors can be taken lower triangular for a known horizon.
-The same expansion holds for the operator norm of triangular truncation
-on matrices with the spectral norm.
+root mean square row norm of the left factor. Both optima have the common
+additive constant $(\eul+\ln(16/\pi))/\pi$ after subtracting $(\ln n)/\pi$,
+where $\eul$ is Euler's constant. For the mean cost we determine the next term:
+its coefficient at $1/\ln n$ is exactly $\pi/8$, with remainder
+$O(\ln\ln n/(\ln n)^2)$. An exact identity for the diagonal variance of the
+positive polar factor gives the lower bound. A clipped diagonal normalization
+of a padded polar factorization gives the matching mean upper bound.
+A separate pointwise correction proves the order $1/\ln n$ for the excess
+of the maximum cost over the normalized nuclear norm.
+Each construction admits square lower triangular factors for a known horizon.
+The maximum-cost expansion also gives the additive constant and remainder
+order for the spectral operator norm of triangular truncation.
 \end{abstract}
 
 \section{Two costs of computing prefix sums}
@@ -63,12 +65,22 @@ There are absolute constants $c,C>0$ such that, for all sufficiently large $n$,
  \ \le\ \mu_n+\frac{C}{\ln n}.
 \]
 For $s\in\{2,F\}$ this gives $\gamma_s(T_n)=A_n+\Theta(1/\ln n)$.
-One pair of square lower triangular factors attains both upper bounds.
+More precisely,
+\[
+ \gamma_F(T_n)
+ =A_n+\frac{\pi}{8\ln n}
+  +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right),
+ \qquad
+ \liminf_{n\to\infty}(\ln n)(\gamma_2(T_n)-A_n)\ge\frac{\pi}{8}.
+\]
+The maximum-cost upper bound and the sharper mean-cost upper bound each
+admit square lower triangular factors.
 \end{theorem}
 
 \noindent
-The single construction provides upper bounds for both costs. We do not
-determine a limiting coefficient for the remainder or exact finite optima.
+The coefficient $\pi/8$ is sharp for the mean cost. For the maximum cost
+we establish the stated lower limit and the order of the remainder; its
+limiting coefficient and the exact finite optima remain open here.
 
 \paragraph{Comparison with earlier bounds.}
 Lower triangular factorizations support online evaluation of the matrix
@@ -76,8 +88,9 @@ mechanism \cite{fhu}. Henzinger, Kalinin and Upadhyay
 \cite[Theorem~1 and Tables~1--2]{nsr} obtained the lower constant in
 Table~\ref{tab:constants} and analyzed a normalized square root (NSR)
 factorization. The normalized nuclear norm already gives the displayed lower
-constant. We match it from above and quantify the strictly positive excess
-over $\mu_n$ on both sides.
+constant. We match it from above, quantify the strictly positive excess
+over $\mu_n$ for both costs, and determine its leading coefficient for the
+mean cost.
 
 \begin{table}[ht]
 \centering
@@ -103,15 +116,18 @@ factorization theorem for Schur multipliers (Corollary~\ref{cor:schur}).
 \paragraph{Proof strategy.}
 The singular value factorization assigns different squared lengths to the
 rows and columns. Their averages agree, but a column-weighted trace test
-detects a variance that stays bounded away from zero. This gives the lower
-bound even for the mean cost. For the upper bound the key is that a large
-row comes with a small column at the same index. Away from the endpoints
-their average is nearly constant. A diagonal change of scale reduces the
-two lengths together but distorts the product. We write that distortion as
-two positive-part kernels. The correction must fit the remaining budget at
-each individual index, including those where the imbalance is large.
+detects the diagonal variance of the positive polar factor. A cosine Gram
+identity evaluates this variance exactly and shows that it tends to $1/4$.
+For the maximum-cost upper bound a large row comes with a small column at
+the same index. A diagonal change of scale reduces the two lengths together;
+two positive-part kernels correct the product within the pointwise budget.
+For the sharper mean upper bound we instead normalize the columns of a
+padded polar factorization and clip the scaling near its endpoints.
+An exact trace identity expresses the excess cost through the inverse polar
+kernel. Its quadratic decay and a discrete energy estimate make this
+additional cost $o(1)$ after squaring.
 
-\section{The singular value factors}
+\section{The singular value factors}\label{sec:svd}
 For an ambient dimension $N$ put $H=2N+1$ and $\theta_k=(2k-1)\pi/H$,
 $1\le k\le N$. Define
 \[
@@ -174,29 +190,101 @@ $\csc(\pi t/H)+1$ and $\csc(\pi t/H)-1$. Both angles are in $(0,\pi)$.
 \end{proof}
 
 \section{A lower bound from the diagonal}
-Take $N=n$ and $Q=UV\T$. The diagonal of $Q\T T_n=V\Sigma V\T$ is $b$.
-For any factorization and any unit vector $w\in\R^n$, Frobenius
-Cauchy--Schwarz gives
+
+Take $N=n$ in the singular value decomposition above, and put $H=2n+1$.
+We first record an exact identity for the diagonal in the right singular
+vector basis.
+
+\begin{lemma}\label{lem:diagonal-variance}
+For every integer $n\ge1$, let $W_{jk}=V_{jk}^2$ and
+$J=\mathbf{1}\mathbf{1}\T$. Then
+\begin{equation}\label{eq:diagonal-gram}
+ W\T W=\frac{I+2J}{2n+1}.
+\end{equation}
+Consequently, for any $\lambda=(\lambda_1,\ldots,\lambda_n)\T\in\R^n$, if
+$d=\diag(V\diag(\lambda)V\T)$ and
+$\bar\lambda=n^{-1}\sum_k\lambda_k$, then
 \[
- b\T w=\tr(Q\T LR\diag(w))
- \le \norm{Q\T L}_F\norm{R\diag(w)}_F
+ \frac1n\sum_j(d_j-\bar\lambda)^2
+ =\frac1{2n+1}\left(\frac1n\sum_k\lambda_k^2-\bar\lambda^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Set $C_{jk}=\cos((2j-1)\theta_k)$. The double-angle identity gives
+$W=2(J+C)/H$. The trigonometric sum
+\[
+ \sum_{j=1}^n\cos((2j-1)t)=\frac{\sin(2nt)}{2\sin t}
+\]
+gives $C\T\mathbf{1}=\mathbf{1}/2$, since
+$H\theta_k=(2k-1)\pi$ and $2n=H-1$.
+Apply the same sum to $\theta_k-\theta_\ell$ and
+$\theta_k+\theta_\ell$, treating the zero difference separately.
+Every nonzero frequency is $2r\pi/H$ with $0<|r|<H$, and its sum is
+$-1/2$. Thus
+\[
+ (C\T C)_{k\ell}=\frac H4\delta_{k\ell}-\frac12,
+ \qquad
+ W\T W=\frac4{H^2}
+ \left(nJ+\frac12J+\frac12J+\frac H4I-\frac12J\right)
+ =\frac{I+2J}{H}.
+\]
+Orthogonality of $V$ gives
+$W\mathbf{1}=W\T\mathbf{1}=\mathbf{1}$.
+The vector $\lambda-\bar\lambda\mathbf{1}$ is orthogonal to
+$\mathbf{1}$, so \eqref{eq:diagonal-gram} yields
+\[
+ \norm{d-\bar\lambda\mathbf{1}}_2^2
+ =\frac1H\norm{\lambda-\bar\lambda\mathbf{1}}_2^2.
+\]
+Division by $n$ proves the claim.
+\end{proof}
+
+Let $b_j=(V\Sigma V\T)_{jj}$, as in Lemma~\ref{lem:profile}.
+Since $\sum_k\sigma_k=n\mu_n$ and
+$\sum_k\sigma_k^2=\norm{T_n}_F^2=n(n+1)/2$, the lemma gives
+\begin{equation}\label{eq:variance-exact}
+ v_n:=\frac1n\sum_j(b_j-\mu_n)^2
+ =\frac{(n+1)/2-\mu_n^2}{2n+1}
+ =\frac14-\frac{\mu_n^2-\tfrac14}{2n+1}.
+\end{equation}
+In particular, $v_n=1/4+O((\ln n)^2/n)$ by \eqref{eq:mu}.
+
+Put $Q=UV\T$. The diagonal of $Q\T T_n$ is $b$.
+For any factorization $T_n=LR$ and any unit vector $w\in\R^n$,
+Frobenius Cauchy--Schwarz gives
+\[
+ |b\T w|
+ =|\tr(Q\T LR\diag(w))|
+ \le \norm{Q\T L}_F\,\norm{R\diag(w)}_F
  \le \norm{L}_F c(R).
 \]
-The uniform choice gives $\mu_n$ after division by $\sqrt n$.
-Choosing $w=b/\norm b_2$ instead and using $\sum_j b_j=n\mu_n$ yields
-\begin{align}
+Here $Q$ is orthogonal and
+$\norm{R\diag(w)}_F^2
+=\sum_j w_j^2\norm{R_{:,j}}_2^2\le c(R)^2$.
+Choosing $w=b/\norm b_2$ and taking the infimum over factorizations gives,
+for every $n\ge1$,
+\begin{equation}\label{eq:variance}
  \gamma_F(T_n)^2
- &\ge \frac1n\sum_{j=1}^n b_j^2
- =\mu_n^2+\frac1{2n^2}\sum_{i,j=1}^n(b_i-b_j)^2 \notag\\
- &\ge \mu_n^2+\frac{n^2-1}{3(2n+1)^2}. \label{eq:variance}
-\end{align}
-Indeed, reflection and \eqref{eq:slope} give
-$|b_i-b_j|\ge 2|i-j|/(2n+1)$, and
-$\sum_{i,j}(i-j)^2=n^2(n^2-1)/6$.
-The last summand of \eqref{eq:variance} tends to $1/12$.
-Rationalizing the difference of square roots and applying \eqref{eq:mu}
-gives $\gamma_F(T_n)-\mu_n=\Omega(1/\ln n)$.
-The root mean square is at most the maximum, so $\gamma_F\le\gamma_2$.
+ \ge \frac1n\sum_j b_j^2
+ =\mu_n^2+v_n
+ =\frac{2n}{2n+1}\mu_n^2+\frac{n+1}{2(2n+1)}.
+\end{equation}
+Rationalizing and using $\mu_n\sim(\ln n)/\pi$ yields
+\[
+ (\ln n)(\sqrt{\mu_n^2+v_n}-\mu_n)
+ =\frac{(\ln n)v_n}{\sqrt{\mu_n^2+v_n}+\mu_n}
+ \longrightarrow\frac{\pi}{8}.
+\]
+Since the root mean square row norm is at most the maximum,
+$\gamma_F(T_n)\le\gamma_2(T_n)$. Hence
+\begin{equation}\label{eq:second-order-lower}
+ \liminf_{n\to\infty}(\ln n)(\gamma_s(T_n)-\mu_n)\ge\frac{\pi}{8},
+ \qquad s\in\{2,F\}.
+\end{equation}
+The same lower limit holds with $\mu_n$ replaced by $A_n$, since
+$(\ln n)(\mu_n-A_n)=o(1)$.
+
+
 
 \section{An exact correction with pointwise norm bounds}
 We prove the following finite upper bound. The padding $m$ may be chosen
@@ -280,7 +368,338 @@ For $n\ge2$ choose $m=\lceil\ln n\rceil$. Since $\ln(N/n)=O((\ln n)/n)$,
  \le W+15/W=\mu_n+O(1/\ln n).
 \]
 Together with \eqref{eq:variance} and $(\ln n)/n=o(1/\ln n)$, this proves
-both asymptotic statements in Theorem~\ref{thm:main}.
+the two-sided order bounds in Theorem~\ref{thm:main}. The next section
+determines the coefficient for the mean cost.
+
+\section{The exact next term for the mean cost}\label{sec:mean-next}
+
+The diagonal variance bound is asymptotically attained for the mean cost.
+The upper bound below normalizes the positive polar factor on a central
+block and clips the normalization near the two ambient endpoints.
+
+\begin{theorem}\label{thm:mean-next}
+As $n\to\infty$,
+\begin{align}
+ \gamma_F(T_n)^2
+ &=\mu_n^2+\frac14
+   +O\!\left(\frac{\ln\ln n}{\ln n}\right),
+ \label{eq:mean-next-squared}\\
+ \gamma_F(T_n)
+ &=A_n+\frac{\pi}{8\ln n}
+   +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right).
+ \label{eq:mean-next}
+\end{align}
+In particular,
+\[
+ \lim_{n\to\infty}(\ln n)\bigl(\gamma_F(T_n)-\mu_n\bigr)
+ =\frac{\pi}{8}.
+\]
+\end{theorem}
+
+We first establish two estimates used in the construction.
+
+\begin{lemma}[Inverse polar kernel]\label{lem:inverse-polar-kernel}
+Let $A=(T_N\T T_N)^{1/2}$ and $K=A^{-1}$.
+There is an absolute constant $C$ such that
+\[
+ |K_{ij}|\le \frac{C}{(i-j)^2}\qquad(i\ne j).
+\]
+More explicitly, with $H=2N+1$ and
+\[
+ \Delta_H(\ell)=
+ \csc\frac{\pi(\ell+1/2)}H
+ -\csc\frac{\pi(\ell-1/2)}H,
+\]
+one has
+\begin{equation}\label{eq:inverse-polar-kernel}
+ K_{ij}=\frac{\Delta_H(i-j)+\Delta_H(i+j-1)}H.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the singular value decomposition from Section~\ref{sec:svd} and put
+$\theta_k=(2k-1)\pi/H$. Since
+$K=V\Sigma^{-1}V\T$, the product-to-sum identity gives
+\[
+ K_{ij}=F(i-j)+F(i+j-1),\qquad
+ F(\ell)=\frac4H\sum_{k=1}^N
+             \sin(\theta_k/2)\cos(\ell\theta_k).
+\]
+The finite sine-sum formula used in Lemma~\ref{lem:profile} yields, for
+integer $\ell$,
+\[
+ F(\ell)=\frac1H\bigl(\Delta_H(\ell)-2(-1)^\ell\bigr).
+\]
+The integers $i-j$ and $i+j-1$ have opposite parity, proving
+\eqref{eq:inverse-polar-kernel}.
+
+For $0<t<H$, the elementary lower bound for sine gives
+\[
+ \left|\frac{d}{dt}\csc\frac{\pi t}H\right|
+ \le \frac{\pi H}{4\min(t,H-t)^2}.
+\]
+Consequently, for integers $1\le\ell\le H-1$,
+\[
+ \frac{|\Delta_H(\ell)|}{H}
+ \le
+ \frac{C}{\min(\ell,H-\ell)^2}.
+\]
+Also $\Delta_H(-\ell)=\Delta_H(\ell)$.
+If $d=|i-j|\ge1$, then $d\le N-1$ and
+\[
+ \min(i+j-1,H-i-j+1)\ge d+1.
+\]
+Applying these estimates to the two terms in
+\eqref{eq:inverse-polar-kernel} proves the asserted bound.
+\end{proof}
+
+For a real sequence $f=(f_i)_{i=1}^N$, write
+\[
+ \mathcal E_N(f)=
+ \sum_{1\le i<j\le N}\frac{(f_i-f_j)^2}{(i-j)^2}.
+\]
+
+\begin{lemma}[Clipped logarithmic energy]\label{lem:clipped-log-energy}
+For integers $1\le M\le N$, let $p_i=\ln\max(i,M)$.
+Then
+\[
+ \mathcal E_N(p)\le C\left(1+\ln\frac NM\right)
+\]
+for an absolute constant $C$.
+The same bound holds for the reflected sequence $p_{N+1-i}$.
+\end{lemma}
+
+\begin{proof}
+The function
+\[
+ f(t)=\frac{\ln^2(1+t)}{t^2},\qquad t>0,
+\]
+is nonincreasing and integrable on $(0,\infty)$.
+For $i\ge M$, comparison with its integral gives
+\[
+ \sum_{j=i+1}^N\frac{(p_j-p_i)^2}{(j-i)^2}
+ =
+ \sum_{d=1}^{N-i}\frac{\ln^2(1+d/i)}{d^2}
+ \le \frac1i\int_0^\infty f(t)\,dt
+ \le \frac Ci.
+\]
+Summing over $i\ge M$ contributes at most
+$C(1+\ln(N/M))$.
+
+Pairs within $\{1,\ldots,M\}$ contribute zero.
+For the remaining pairs, write $j=M+d$, where $d\ge1$.
+Then
+\[
+ \sum_{i=1}^{M-1}\frac1{(j-i)^2}
+ \le \min\left(\frac1d,\frac{M}{d^2}\right).
+\]
+For $1\le d\le M$, use $\ln(1+d/M)\le d/M$ to obtain
+\[
+ \sum_{d=1}^M
+ \ln^2(1+d/M)\min\left(\frac1d,\frac{M}{d^2}\right)
+ \le \sum_{d=1}^M\frac d{M^2}\le C.
+\]
+For $d>M$, the corresponding sum is at most
+\[
+ \sum_{d>M}\frac{M\ln^2(1+d/M)}{d^2}
+ =\frac1M\sum_{d>M}f(d/M)
+ \le \int_1^\infty f(t)\,dt\le C.
+\]
+This proves the claim. Reflection preserves $\mathcal E_N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean-next}]
+We take $n$ sufficiently large and set
+\[
+ m=\left\lceil\frac{n}{(\ln n)^4}\right\rceil,\qquad
+ N=n+2m,\qquad J=\{m+1,\ldots,N-m\}.
+\]
+Throughout this proof, put
+\[
+ A=(T_N\T T_N)^{1/2},\qquad G=A^2,\qquad K=A^{-1},
+ \qquad b_i=A_{ii}.
+\]
+Define the clipped sequence
+\[
+ g_i=
+ \begin{cases}
+  b_{m+1},&1\le i\le m,\\
+  b_i,&m+1\le i\le N-m,\\
+  b_{N-m},&N-m+1\le i\le N,
+ \end{cases}
+ \qquad
+ s_i=\sqrt{g_i},\qquad D=\diag(s_1,\ldots,s_N).
+\]
+
+\paragraph{An exact factorization.}
+Set
+\[
+ \widehat L=T_NDA^{-1/2},\qquad
+ \widehat R=A^{1/2}D^{-1}.
+\]
+Their product is $T_N$.
+Let $L$ consist of the rows of $\widehat L$ indexed by $J$, and let $R$
+consist of the columns of $\widehat R$ indexed by $J$.
+Then $LR=T_n$, and every retained column satisfies
+\[
+ \norm{R_{:,j}}_2^2=\frac{b_{m+j}}{g_{m+j}}=1,
+ \qquad 1\le j\le n.
+\]
+It follows that
+\begin{equation}\label{eq:mean-clipped-factorization}
+ \gamma_F(T_n)^2
+ \le \frac{\norm L_F^2}{n}
+ \le \frac{\norm{\widehat L}_F^2}{n}.
+\end{equation}
+
+\paragraph{The cost identity.}
+Since $GK=A$ and both $G$ and $K$ are symmetric,
+$\sum_jG_{ij}K_{ij}=b_i$.
+Using
+$s_is_j=(s_i^2+s_j^2)/2-(s_i-s_j)^2/2$, we obtain
+\begin{align}
+ \frac1N\norm{\widehat L}_F^2
+ &=\frac1N\tr(GDKD)\notag\\
+ &=\frac1N\sum_i b_i g_i
+   -\frac1N\sum_{i<j}G_{ij}K_{ij}(s_i-s_j)^2.
+ \label{eq:mean-clipped-cost}
+\end{align}
+Here $0<G_{ij}=N+1-\max(i,j)\le N$.
+Lemma~\ref{lem:inverse-polar-kernel} therefore gives
+\begin{equation}\label{eq:mean-clipped-cost-bound}
+ \frac1N\norm{\widehat L}_F^2
+ \le \frac1N\sum_i b_i g_i+C\mathcal E_N(s).
+\end{equation}
+
+\paragraph{Controlling the normalization energy.}
+Lemma~\ref{lem:profile}, together with
+$\sin x\ge (2/\pi)\min(x,\pi-x)$ on $[0,\pi]$, implies
+\begin{equation}\label{eq:mean-profile-bounds}
+ \max_i b_i\le C\ln N,\qquad
+ 0\le b_i-b_{i+1}
+ \le C\left(\frac1i+\frac1{N-i}\right)
+ \quad(1\le i<N).
+\end{equation}
+For a lower bound, \eqref{eq:slope} and $\sin x\le x$ give
+\[
+ a_r-a_{r-1}
+ \ge \frac1\pi
+ \left(\frac1{2r-1/2}+\frac1{2r-3/2}\right)
+ \ge \frac1{\pi r}.
+\]
+Reflection consequently yields
+\begin{equation}\label{eq:mean-clipped-minimum}
+ \min_i g_i=b_{N-m}=a_{m+1}
+ \ge \frac1\pi\sum_{r=1}^{m+1}\frac1r
+ \ge c\ln m.
+\end{equation}
+
+Put $M=m+1$ and
+\[
+ p_i=\ln\max(i,M),\qquad
+ q_i=\ln\max(N+1-i,M).
+\]
+The nonzero increments of $g$ occur only for
+$M\le i\le N-M$.
+On these indices, \eqref{eq:mean-profile-bounds} and
+$\ln(1+1/k)\ge 1/(k+1)$ imply
+\[
+ 0\le g_i-g_{i+1}
+ \le C\bigl[(p_{i+1}-p_i)+(q_i-q_{i+1})\bigr].
+\]
+Outside this range the left side is zero, so the inequality holds at every
+index. Summation gives, for $i<j$,
+\[
+ 0\le g_i-g_j
+ \le C\bigl[(p_j-p_i)+(q_i-q_j)\bigr].
+\]
+By Lemma~\ref{lem:clipped-log-energy},
+\[
+ \mathcal E_N(g)
+ \le C\bigl(\mathcal E_N(p)+\mathcal E_N(q)\bigr)
+ \le C\left(1+\ln\frac Nm\right).
+\]
+Finally,
+\[
+ (s_i-s_j)^2
+ =\frac{(g_i-g_j)^2}{(\sqrt{g_i}+\sqrt{g_j})^2}
+ \le \frac{(g_i-g_j)^2}{4\min_k g_k}.
+\]
+Together with \eqref{eq:mean-clipped-minimum}, this proves
+\begin{equation}\label{eq:mean-normalization-energy}
+ \mathcal E_N(s)
+ \le C\frac{1+\ln(N/m)}{\ln m}
+ =O\!\left(\frac{\ln\ln n}{\ln n}\right).
+\end{equation}
+
+\paragraph{The baseline and padding errors.}
+The sequences $g$ and $b$ differ at only $2m$ indices.
+Using \eqref{eq:mean-profile-bounds},
+\[
+ \frac1N\sum_i b_i g_i
+ =\frac1N\sum_i b_i^2
+  +O\!\left(\frac{m(\ln N)^2}{N}\right).
+\]
+The exact variance formula \eqref{eq:variance-exact} gives
+\[
+ \frac1N\sum_i b_i^2
+ =\mu_N^2+\frac14+O\!\left(\frac{(\ln N)^2}{N}\right).
+\]
+Since $m\ge1$, equations
+\eqref{eq:mean-clipped-factorization},
+\eqref{eq:mean-clipped-cost-bound} and
+\eqref{eq:mean-normalization-energy} now imply
+\[
+ \gamma_F(T_n)^2
+ \le \frac Nn\left[
+ \mu_N^2+\frac14+
+ O\!\left(
+ \frac{m(\ln N)^2}{N}
+ +\frac{1+\ln(N/m)}{\ln m}
+ \right)\right].
+\]
+
+Our choice of $m$ satisfies
+\[
+ \frac Nn=1+O((\ln n)^{-4}),\qquad
+ \frac{m(\ln N)^2}{n}=O((\ln n)^{-2}).
+\]
+Moreover, \eqref{eq:mu} implies
+\[
+ \mu_N-\mu_n
+ =O((\ln n)^{-4})+O((\ln n)/n),
+\]
+and hence
+\[
+ \frac Nn\left(\mu_N^2+\frac14\right)
+ =\mu_n^2+\frac14+O((\ln n)^{-2}).
+\]
+We conclude that
+\[
+ \gamma_F(T_n)^2
+ \le \mu_n^2+\frac14
+ +O\!\left(\frac{\ln\ln n}{\ln n}\right).
+\]
+On the other hand, \eqref{eq:variance} and
+\eqref{eq:variance-exact} give
+\[
+ \gamma_F(T_n)^2
+ \ge \mu_n^2+\frac14
+ -O\!\left(\frac{(\ln n)^2}{n}\right).
+\]
+This proves \eqref{eq:mean-next-squared}.
+
+Since $\mu_n\sim(\ln n)/\pi$, expansion of the square root yields
+\[
+ \gamma_F(T_n)
+ =\mu_n+\frac1{8\mu_n}
+ +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right).
+\]
+Finally, \eqref{eq:mu} gives
+$\mu_n=A_n+O((\ln n)/n)$ and
+$1/(8\mu_n)=\pi/(8\ln n)+O((\ln n)^{-2})$.
+These substitutions prove \eqref{eq:mean-next} and the stated limit.
+\end{proof}
 
 \section{Causal factors and triangular truncation}
 \paragraph{Known horizon.}
@@ -289,8 +708,9 @@ from the last to the first, keeping the original index order, to obtain
 $R=JC$ with $J\T J=I_n$ and $C$ invertible lower triangular.
 Then $LJ=T_n C^{-1}$ is also lower triangular. Each column of $C$
 has its original norm, and $\norm{xJ}_2^2=xJJ\T x\T\le\norm{x}_2^2$
-for each row $x$ of $L$. This proves the last part of
-Theorem~\ref{thm:main}. For a known horizon, both multiplications can be
+for each row $x$ of $L$. Applied separately to the two constructions,
+this proves the last part of Theorem~\ref{thm:main}. For a known horizon,
+both multiplications can be
 performed causally. The argument gives no uniform memory bound as $n$ grows.
 
 \begin{corollary}\label{cor:schur}
@@ -318,9 +738,8 @@ Finally $A_{n-1}-A_n=O(1/n)$.
 \end{proof}
 
 \section{Finite horizons}
-The bounds concern the optima over factorizations. They do not imply that the
-displayed construction improves on NSR at practical sizes. We give a
-small deterministic comparison, reporting the costs before squaring.
+We give a small deterministic comparison of specific feasible
+factorizations, reporting the costs before squaring.
 For NSR we use the lower triangular Toeplitz square root $M$ with subdiagonal
 coefficients $4^{-k}\binom{2k}{k}$, $k\ge0$. Thus $M^2=T_n$ by the series
 for $(1-z)^{-1/2}$. Normalize the columns of $M$ to obtain $R$, and set
@@ -349,15 +768,33 @@ Lemma~\ref{lem:upper}, $m=\lceil\ln n\rceil$ & 3.248998 & 3.177098\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:finite} reports the largest size. NSR gave smaller values in all 28 comparisons across the two costs, two
-constructions and seven sizes $4,16,64,128,256,512,1024$.
-These tests compare specific feasible factorizations.
-They leave open whether one can realize the asymptotic bound with good
-performance at moderate sizes. Our result concerns a fixed horizon and two
-matrix costs. It gives no optimality claim over general private mechanisms.
+Table~\ref{tab:finite} reports the largest size in the original comparison.
+NSR gave smaller values in all 28 comparisons across those two costs,
+two correction constructions and seven sizes $4,16,64,128,256,512,1024$.
+
+The clipped polar construction of Section~\ref{sec:mean-next} gives a
+different mean-cost comparison. At $n=1024$, the prescribed choice
+$m=\lceil n/(\ln n)^4\rceil=1$ gives the feasible root mean square cost
+$2.959549$, compared with $2.991357$ for NSR. The exact variance lower bound
+\eqref{eq:variance} is $2.951554$ at this size. These are floating-point
+evaluations of explicit formulas, rounded to six decimal places; they do
+not identify the finite optimum. The reproduction code checks the full
+matrix product, retained column normalization, inverse kernel and trace
+identity at small sizes, and evaluates the feasible mean cost up to
+$n=16384$. The asymptotic coefficient follows from the proof above.
+Our result concerns a fixed horizon and two matrix costs, with no optimality
+claim over general private mechanisms.
 
 \section*{Author contributions and AI use}
-Zhonghan Wang directed the research, set the objectives and verification criteria, and takes responsibility for the manuscript. OpenAI Codex assisted with the derivations, computational checks, literature review and drafting. Google Gemini provided a separate review of the main proof.
+Zhonghan Wang directed the research, set the objectives and verification
+criteria, and takes responsibility for the manuscript. OpenAI Codex assisted
+with the derivations, computational checks, literature review and drafting
+of version 1.0.0. Google Gemini provided a separate review of that version's
+main proof. The December 22 revision was developed with ChatGPT: separate
+agents derived and cross-checked the exact diagonal variance, the matching
+mean-cost construction and its analytic estimates; the coordinating agent
+integrated the proofs and ran the accompanying computations. These checks
+were conducted within the same research session.
 \begin{thebibliography}{9}
 \bibitem{dd}
 K.~R. Davidson and A.~P. Donsig.

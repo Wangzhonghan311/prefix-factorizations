@@ -5,7 +5,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -13,8 +13,47 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: sha256sum --check SHA256SUMS
       - run: python -m pip install -r code/requirements.txt
-      - run: python -B code/verify.py
-      - run: python -B code/validate.py
-      - run: python -B code/truncation.py
+      - run: mkdir -p check-results
+      - name: Original factorization checks
+        run: |
+          set -o pipefail
+          python -B code/verify.py | tee check-results/verify.txt
+          python -B code/validate.py | tee check-results/validate.txt
+          python -B code/truncation.py | tee check-results/truncation.txt
+      - name: Exact variance and clipped polar checks
+        run: |
+          set -o pipefail
+          node code/verify_variance.cjs | tee check-results/variance.txt
+          node code/verify_clipped_factorization.cjs | tee check-results/construction.json
+          node code/evaluate_clipped_cost.cjs | tee check-results/cost.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prefix-factorizations-checks
+          path: check-results/
+          retention-days: 90
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install TeX
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended
+      - name: Compile draft
+        run: |
+          mkdir -p build
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prefix-factorizations-draft
+          path: |
+            build/main.pdf
+            build/main.log
+          retention-days: 90
