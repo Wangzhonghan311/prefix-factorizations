@@ -7,6 +7,7 @@ authors:
     given-names: Zhonghan
     orcid: "https://orcid.org/0009-0005-0318-3804"
 version: "2.0.0"
+doi: "10.5281/zenodo.25715326"
 date-released: 2026-12-28
 url: "https://wangzhonghan311.github.io/research/prefix-factorizations/"
 repository-code: "https://github.com/Wangzhonghan311/prefix-factorizations"

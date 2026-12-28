@@ -2,7 +2,7 @@
 
 Zhonghan Wang · Preprint v2.0.0 · 28 December 2026
 
-[Paper](prefix-factorizations.pdf) · [TeX](main.tex) · [Reproduction guide](code/README.md) · [Research page](https://wangzhonghan311.github.io/research/prefix-factorizations/) · [Release](https://github.com/Wangzhonghan311/prefix-factorizations/releases/tag/v2.0.0)
+[Paper](prefix-factorizations.pdf) · [TeX](main.tex) · [Reproduction guide](code/README.md) · [Zenodo v2](https://doi.org/10.5281/zenodo.25715326) · [Hexagon v2](https://hexagonmath.org/2612.05182v2) · [Research page](https://wangzhonghan311.github.io/research/prefix-factorizations/) · [Release](https://github.com/Wangzhonghan311/prefix-factorizations/releases/tag/v2.0.0)
 
 For the lower triangular matrix of ones, we minimize the largest column norm of the right factor times either the largest or the root mean square row norm of the left factor. Both optima equal (ln n + γ + ln(16/π))/π + π/(8 ln n) + O((ln ln n)³/(ln n)²). An exact variance identity for the polar diagonal gives the lower bound. Two hyperbolic rotations on disjoint spectral blocks cancel the diagonal imbalance and the spatial variation of the quadratic term. The same expansion holds for the spectral operator norm of inclusive and strict triangular truncation.
 
