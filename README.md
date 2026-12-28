@@ -2,11 +2,11 @@
 
 Zhonghan Wang · [ORCID](https://orcid.org/0009-0005-0318-3804)
 
-[Published v1.0.0 DOI](https://doi.org/10.5281/zenodo.25467550) · [Paper page](https://wangzhonghan311.github.io/research/prefix-factorizations/) · [Published v1.0.0 PDF](prefix-factorizations.pdf) · [Current draft source](main.tex) · [Reproduction guide](code/README.md)
+[Published v1.0.0 DOI](https://doi.org/10.5281/zenodo.25467550) · [Paper page](https://wangzhonghan311.github.io/research/prefix-factorizations/) · [Published v1.0.0 PDF](prefix-factorizations.pdf) · [Draft PDF](docs/mean-cost-draft.pdf) · [Current draft source](main.tex) · [Reproduction guide](code/README.md)
 
 ## December 22 revision: the exact next term for the mean cost
 
-This branch contains the **v1.1.0 draft**. The bundled PDF, DOI and citation metadata still identify the published v1.0.0. The Actions workflow builds the revised source and provides a separate draft PDF artifact.
+This branch contains the **v1.1.0 draft**. The root PDF, DOI and citation metadata still identify the published v1.0.0. The December 28 draft in docs/ includes the revised proof and distinguishes the inequalities from the algebraic identities. The Actions workflow builds the revised source and provides a separate draft PDF artifact.
 
 For the lower triangular matrix of ones, let $\gamma_F$ be the optimal root mean square row norm times the largest column norm, and let $\gamma_2$ use the largest row norm instead. With
 

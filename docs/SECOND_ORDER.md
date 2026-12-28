@@ -1,6 +1,8 @@
 # Exact mean-cost next term: revision record
 
-Status: v1.1.0 draft, December 22, 2026 (Asia/Shanghai).
+Status: v1.1.0 draft, December 22, 2026, clarified December 28 (Asia/Shanghai).
+
+[Revised draft PDF](mean-cost-draft.pdf). The root-level PDF remains the published edition.
 
 Base repository commit: 371694115e3645c04c1b5ca352da11f551e911c1.
 
@@ -24,7 +26,7 @@ The analytic proof was cross-checked by multiple agents in the same ChatGPT rese
 
 The Actions run associated with the revision commit is the execution record for the current repository files. It runs the original Python checks, the three added JavaScript scripts, the integrity manifest, and two passes of pdflatex. Consult the run status and artifacts for the actual outcome.
 
-The exact next coefficient for the maximum cost and exact finite optima remain open here. The published DOI, citation metadata and tracked PDF continue to describe v1.0.0 until a new release is approved.
+The exact next coefficient for the maximum cost and exact finite optima remain open here. The published DOI, citation metadata and root-level PDF continue to describe v1.0.0 until a new release is approved.
 
 ## Contributions
 

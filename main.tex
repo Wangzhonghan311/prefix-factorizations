@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1.05in,letterpaper]{geometry}
+\usepackage[hmargin=1.05in,vmargin=1in,letterpaper]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{pdftitle={Sharp Additive Constants for Prefix Matrix Factorizations and Triangular Truncation},pdfauthor={Zhonghan Wang}}
@@ -19,7 +19,7 @@
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2em}Sharp Additive Constants for Prefix Matrix\\ Factorizations and Triangular Truncation}
 \author{Zhonghan Wang}
-\date{Draft revision: December 22, 2026}
+\date{Draft revision, December 28, 2026}
 \begin{document}
 \maketitle
 \vspace{-1.7em}
@@ -315,7 +315,7 @@ their squared lengths satisfy
  a_{m+r}/d^2 &\le (W+h)/d^2=W-h^2/(4Wd^2),\label{eq:sl}\\
  b_{m+r}d^2 &\le (W-h)d^2=W-3h^2/(4W)-h^3/(4W^2).\label{eq:sr}
 \end{align}
-The equalities hold throughout $|h|\le W$.
+Both algebraic identities hold for $|h|\le W$. The preceding inequalities need not be equalities.
 
 \paragraph{Factoring the residual.}
 Write $x_+=\max(x,0)$ and $x_-=\max(-x,0)$. Since $h_i$ is nondecreasing,
@@ -425,10 +425,12 @@ $K=V\Sigma^{-1}V\T$, the product-to-sum identity gives
  F(\ell)=\frac4H\sum_{k=1}^N
              \sin(\theta_k/2)\cos(\ell\theta_k).
 \]
-The finite sine-sum formula used in Lemma~\ref{lem:profile} yields, for
-integer $\ell$,
+For integer $\ell$ the two frequencies $\ell+1/2$ and $1/2-\ell$
+are half-integers. The geometric sum in Lemma~\ref{lem:profile}
+applies to both, since neither is a multiple of $H$. Using the oddness
+of $S$, we obtain
 \[
- F(\ell)=\frac1H\bigl(\Delta_H(\ell)-2(-1)^\ell\bigr).
+ F(\ell)=\frac2H\bigl(S(\ell+1/2)-S(\ell-1/2)\bigr)=\frac1H\bigl(\Delta_H(\ell)-2(-1)^\ell\bigr).
 \]
 The integers $i-j$ and $i+j-1$ have opposite parity, proving
 \eqref{eq:inverse-polar-kernel}.
