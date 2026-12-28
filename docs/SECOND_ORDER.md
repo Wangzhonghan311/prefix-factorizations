@@ -1,3 +1,5 @@
+> Historical note on the intermediate RMS result. See [version 2.0.0](../README.md) for the common coefficient and quantitative bounds.
+
 # Exact mean-cost next term: revision record
 
 Status: v1.1.0 draft, December 22, 2026, clarified December 28 (Asia/Shanghai).

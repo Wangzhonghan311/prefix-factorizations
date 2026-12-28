@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using these results."
-title: "Sharp Additive Constants for Prefix Matrix Factorizations and Triangular Truncation"
+title: "Sharp Three-Term Asymptotics for Prefix Matrix Factorizations and Triangular Truncation"
 type: software
 authors:
   - family-names: Wang
     given-names: Zhonghan
     orcid: "https://orcid.org/0009-0005-0318-3804"
-version: "1.0.0"
-doi: "10.5281/zenodo.25467550"
-date-released: 2026-12-21
+version: "2.0.0"
+date-released: 2026-12-28
+url: "https://wangzhonghan311.github.io/research/prefix-factorizations/"
 repository-code: "https://github.com/Wangzhonghan311/prefix-factorizations"

@@ -1,8 +1,8 @@
 \documentclass[11pt]{article}
-\usepackage[hmargin=1.05in,vmargin=1in,letterpaper]{geometry}
+\usepackage[margin=1.05in,letterpaper]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Sharp Additive Constants for Prefix Matrix Factorizations and Triangular Truncation},pdfauthor={Zhonghan Wang}}
+\hypersetup{pdftitle={Sharp Three-Term Asymptotics for Prefix Matrix Factorizations and Triangular Truncation},pdfauthor={Zhonghan Wang},pdfsubject={Preprint v2.0.0}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -17,27 +17,37 @@
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
 \setlength{\emergencystretch}{1.8em}
-\title{\vspace{-2em}Sharp Additive Constants for Prefix Matrix\\ Factorizations and Triangular Truncation}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\errn}{\frac{(\ln\ln n)^3}{(\ln n)^2}}
+\newcommand{\cent}{\mathcal I}
+\newcommand{\odd}{\mathcal D}
+\newcommand{\pol}{\mathcal A}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\dd}{\mathrm d}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{\vspace{-2em}Sharp Three-Term Asymptotics for Prefix Matrix\\
+Factorizations and Triangular Truncation}
 \author{Zhonghan Wang}
-\date{Draft revision, December 28, 2026}
+\date{\small Version 2.0.0 \enspace$\cdot$\enspace 28 December 2026}
 \begin{document}
 \maketitle
-\vspace{-1.7em}
+\vspace{-1.4em}
 \begin{abstract}
-For the lower triangular matrix of ones, consider factorizations that minimize
-the largest column norm of the right factor times either the largest or the
-root mean square row norm of the left factor. Both optima have the common
-additive constant $(\eul+\ln(16/\pi))/\pi$ after subtracting $(\ln n)/\pi$,
-where $\eul$ is Euler's constant. For the mean cost we determine the next term:
-its coefficient at $1/\ln n$ is exactly $\pi/8$, with remainder
-$O(\ln\ln n/(\ln n)^2)$. An exact identity for the diagonal variance of the
-positive polar factor gives the lower bound. A clipped diagonal normalization
-of a padded polar factorization gives the matching mean upper bound.
-A separate pointwise correction proves the order $1/\ln n$ for the excess
-of the maximum cost over the normalized nuclear norm.
-Each construction admits square lower triangular factors for a known horizon.
-The maximum-cost expansion also gives the additive constant and remainder
-order for the spectral operator norm of triangular truncation.
+For a factorization of the lower triangular matrix of ones, multiply the largest
+column length of the right factor by either the largest or the root mean square
+row length of the left factor. We prove that both optima equal
+\[
+ \frac{\ln n+\eul+\ln(16/\pi)}{\pi}
+ +\frac{\pi}{8\ln n}+O\!\left(\errn\right).
+\]
+An exact finite-dimensional variance identity for the polar diagonal gives
+the lower bound. To match it at every retained index, we reverse the columns
+and apply two hyperbolic rotations on disjoint sets of spectral coordinates.
+One cancels the diagonal imbalance, and the other cancels the spatial variation
+of the resulting quadratic term. The same expansion holds for the operator
+norm of triangular truncation with respect to the spectral norm.
 \end{abstract}
 
 \section{Two costs of computing prefix sums}
@@ -56,78 +66,54 @@ coordinate standard deviation and the square root of the mean coordinate
 variance. Neither takes the expectation of a maximum along a sample path.
 
 Set $\mu_n=\norm{T_n}_*/n$, where the nuclear norm sums the singular values,
-and let $A_n=(\ln n+\eul+\ln(16/\pi))/\pi$. All logarithms are natural.
+and let $A_n=(\ln n+\eul+\ln(16/\pi))/\pi$. Here $\eul$ is Euler's constant and all logarithms are natural. Write $E_n=(\ln\ln n)^3/(\ln n)^2$
+for sufficiently large $n$.
 
 \begin{theorem}\label{thm:main}
-There are absolute constants $c,C>0$ such that, for all sufficiently large $n$,
-\[
- \mu_n+\frac{c}{\ln n}\ \le\ \gamma_F(T_n)\ \le\ \gamma_2(T_n)
- \ \le\ \mu_n+\frac{C}{\ln n}.
-\]
-For $s\in\{2,F\}$ this gives $\gamma_s(T_n)=A_n+\Theta(1/\ln n)$.
-More precisely,
-\[
- \gamma_F(T_n)
- =A_n+\frac{\pi}{8\ln n}
-  +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right),
- \qquad
- \liminf_{n\to\infty}(\ln n)(\gamma_2(T_n)-A_n)\ge\frac{\pi}{8}.
-\]
-The maximum-cost upper bound and the sharper mean-cost upper bound each
-admit square lower triangular factors.
+For $s\in\{F,2\}$, as $n\to\infty$,
+\begin{equation}\label{eq:main}
+ \gamma_s(T_n)=\mu_n+\frac{1}{8\mu_n}+O(E_n)
+              =A_n+\frac{\pi}{8\ln n}+O(E_n).
+\end{equation}
+For every sufficiently large fixed horizon, a single pair of square lower
+triangular factors realizes both upper estimates.
 \end{theorem}
 
-\noindent
-The coefficient $\pi/8$ is sharp for the mean cost. For the maximum cost
-we establish the stated lower limit and the order of the remainder; its
-limiting coefficient and the exact finite optima remain open here.
+In particular, $(\ln n)(\gamma_s(T_n)-A_n)\to\pi/8$ and
+$0\le\gamma_2(T_n)-\gamma_F(T_n)\le C E_n$ for some $C$ and all large $n$.
+Our bounds do not determine the optimal remainder order or closed formulas for the exact costs at general finite $n$.
 
-\paragraph{Comparison with earlier bounds.}
-Lower triangular factorizations support online evaluation of the matrix
-mechanism \cite{fhu}. Henzinger, Kalinin and Upadhyay
-\cite[Theorem~1 and Tables~1--2]{nsr} obtained the lower constant in
-Table~\ref{tab:constants} and analyzed a normalized square root (NSR)
-factorization. The normalized nuclear norm already gives the displayed lower
-constant. We match it from above, quantify the strictly positive excess
-over $\mu_n$ for both costs, and determine its leading coefficient for the
-mean cost.
+\paragraph{Relation to earlier results.}
+The matrix mechanism for continual counting motivates these two costs
+\cite{fhu,nsr}. Henzinger, Kalinin and Upadhyay
+\cite[Theorem~1 and Tables~1--2]{nsr} obtained the lower additive constant
+$(\eul+\ln(16/\pi))/\pi$ and analyzed a normalized square root (NSR).
+Their upper additive constants for the maximum and RMS costs are
+$(\eul+\ln 8)/\pi$ and $(\eul+\ln16-1)/\pi$, respectively.
+The first version of this paper \cite{v1} matched the lower additive constant
+and bounded the excess over $\mu_n$ above and below by positive multiples
+of $1/\ln n$. The intermediate revision \cite{mean} evaluated the polar
+variance and determined the RMS coefficient. We now match that coefficient
+for the maximum cost and both triangular truncations.
 
-\begin{table}[ht]
-\centering
-\caption{Constant terms after removing $(\ln n)/\pi$. The middle column
-gives the earlier explicit upper bounds.}\label{tab:constants}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Cost & Lower bound \cite{nsr} & NSR bound \cite{nsr} & Optimum here\\
-\midrule
-$\gamma_2$ & $(\eul+\ln(16/\pi))/\pi$ & $(\eul+\ln 8)/\pi$ & $0.701897\ldots$\\
-$\gamma_F$ & $(\eul+\ln(16/\pi))/\pi$ & $(\eul+\ln16-1)/\pi$ & $0.701897\ldots$\\
-\bottomrule
-\end{tabular}
-\end{table}
+The corresponding Schur multiplier is triangular truncation
+\cite{mathias,zhou}. The cosecant lower bound for strict truncation
+in \cite[p.~643]{zhou} is $(n-1)\mu_{n-1}/n$. Corollary~\ref{cor:schur}
+gives the next term for both conventions on the diagonal, keeping the
+numbering of the truncation result in \cite{v1}. Fujita \cite{fujita} studies the expectation under random reordering.
 
-A second interpretation comes from triangular truncation. Mathias
-\cite{mathias} and Zhou \cite{zhou} studied the operator norm of this Schur
-multiplier. The cosecant lower bound for strict truncation in
-\cite[p.~643]{zhou} equals $(n-1)\mu_{n-1}/n$ and already has the same additive constant. The new
-upper estimate and the order of the remainder transfer by the classical
-factorization theorem for Schur multipliers (Corollary~\ref{cor:schur}).
+\paragraph{Where the coefficient comes from.}
+A weighted trace test sees the mean square of the diagonal of the positive
+polar factor. Its variance tends to $1/4$. For the upper bound, a rotation
+on high frequencies removes the leading fluctuation $f$ in the squared
+lengths but produces $f^2/(2\mu_N)$. A second rotation on low frequencies
+removes all the nonconstant even modes of this square. The two rotations
+also produce opposite first harmonics, which cancel exactly. What survives
+is the mean of the square divided by $2\mu_N$. The same finite cosine
+coefficients control this mean and the variance in the lower bound.
+Appendix~\ref{app:rms} gives a smaller error for the RMS cost alone.
 
-\paragraph{Proof strategy.}
-The singular value factorization assigns different squared lengths to the
-rows and columns. Their averages agree, but a column-weighted trace test
-detects the diagonal variance of the positive polar factor. A cosine Gram
-identity evaluates this variance exactly and shows that it tends to $1/4$.
-For the maximum-cost upper bound a large row comes with a small column at
-the same index. A diagonal change of scale reduces the two lengths together;
-two positive-part kernels correct the product within the pointwise budget.
-For the sharper mean upper bound we instead normalize the columns of a
-padded polar factorization and clip the scaling near its endpoints.
-An exact trace identity expresses the excess cost through the inverse polar
-kernel. Its quadratic decay and a discrete energy estimate make this
-additional cost $o(1)$ after squaring.
-
-\section{The singular value factors}\label{sec:svd}
+\section{The singular value factors}
 For an ambient dimension $N$ put $H=2N+1$ and $\theta_k=(2k-1)\pi/H$,
 $1\le k\le N$. Define
 \[
@@ -163,7 +149,344 @@ $\ln(1/2)$ and $\ln(2/\pi)$. It follows that
 \begin{equation}\label{eq:mu}
  \mu_N=A_N+O((\ln N)/N).
 \end{equation}
+\paragraph{The two diagonals.}
+Let $a_i=(U\Sigma U\T)_{ii}$ and $b_i=(V\Sigma V\T)_{ii}$, the squared
+row and column lengths of $U\sqrt\Sigma$ and $\sqrt\Sigma V\T$.
+The identity $\sin((N+1-i)\theta_k)=(-1)^{k-1}\cos((i-1/2)\theta_k)$
+gives $b_i=a_{N+1-i}$. Their common mean is $\mu_N$.
+For $\alpha_i=2\pi i/H$ and $\odd=\{1,3,\ldots,2N-1\}$ set
+\begin{equation}\label{eq:weights}
+ q_{2k-1}=\frac{2\sigma_k}H,\qquad
+ D=\sum_{d\in\odd}q_d=\frac{2N}{H}\mu_N,\qquad
+ a_i=D-\sum_{d\in\odd}q_d\cos(d\alpha_i).
+\end{equation}
+The last formula follows by expanding the squared sines.
 
+\section{An exact variance and the lower bound}
+\begin{lemma}\label{lem:var}
+For every $N\ge1$ the diagonal of $(T_N\T T_N)^{1/2}$ satisfies
+\begin{equation}\label{eq:variance}
+ \Var(b):=\frac1N\sum_{i=1}^N(b_i-\mu_N)^2
+ =\frac{(N+1)/2-\mu_N^2}{2N+1}
+ =\frac14+\frac{1/4-\mu_N^2}{2N+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extend \eqref{eq:weights} to the entire grid $0\le i<H$. We have $a_0=0$
+and $a_{H-i}=a_i$ for $1\le i\le N$. Each cosine has mean zero.
+For $d,e\in\odd$, the sum $d+e$ is even and lies strictly between $0$
+and $2H$, so it cannot equal the odd number $H$. Also $|d-e|<H$.
+Thus the cosines are pairwise orthogonal and each has mean square $1/2$.
+Since $\sum_k\sigma_k^2=\norm{T_N}_F^2=N(N+1)/2$,
+\begin{equation}\label{eq:parseval}
+ \frac2H\sum_{i=1}^N a_i^2
+ =D^2+\frac12\sum_{d\in\odd}q_d^2
+ =D^2+\frac{N(N+1)}{H^2}.
+\end{equation}
+Multiplication by $H/(2N)$ gives the original sample mean square
+$(2N/H)\mu_N^2+(N+1)/(2H)$. Reflect and subtract $\mu_N^2$.
+\end{proof}
+
+\paragraph{The trace test at dimension $n$.}
+Take $N=n$ and $Q=UV\T$. The diagonal of $Q\T T_n=V\Sigma V\T$ is $b$.
+For any factorization and any unit vector $w\in\R^n$, Frobenius
+Cauchy--Schwarz gives
+\[
+ b\T w=\tr(Q\T LR\diag(w))
+ \le \norm{Q\T L}_F\norm{R\diag(w)}_F
+ \le \norm{L}_F c(R).
+\]
+Taking $w=b/\norm b_2$ gives the test of \cite{v1} with its exact value
+\begin{equation}\label{eq:lower}
+ \gamma_2(T_n)^2\ge\gamma_F(T_n)^2
+ \ge\frac{\norm b_2^2}n=\mu_n^2+\frac14+\frac{1/4-\mu_n^2}{2n+1}.
+\end{equation}
+The first inequality compares maximum and RMS row lengths.
+If $u=\mu_n$ and $t=\Var(b)$, then $u\ge1$ by the trace and
+$0\le t\le1/4$ by Lemma~\ref{lem:var}. Thus
+\[
+ \sqrt{u^2+t}
+ =u+\frac{t}{2u}-\frac{t^2}{2u(u+\sqrt{u^2+t})^2}
+ \ge u+\frac1{8u}-\frac{u}{2(2n+1)}-\frac1{128u^3}.
+\]
+This proves the required lower estimate by \eqref{eq:mu}.
+
+\section{A uniform upper bound by two spectral rotations}\label{sec:rotation}
+
+\paragraph{An exact factorization.}
+Let $J_N$ reverse the coordinates, and set
+$\sg=\diag((-1)^{k-1})_{k=1}^N$. The reflection identity gives
+$J_NU=V\sg$ and hence $\pol=T_NJ_N=U\Sigma\sg U\T$.
+A real symmetric matrix $K$ with $\sg K=-K\sg$ generates a hyperbolic rotation since
+$e^{K/2}\sg e^{K/2}=\sg$ by the power series. Consequently
+\begin{equation}\label{eq:factor}
+ Y=U\sqrt\Sigma e^{K/2},\qquad
+ Y\sg Y\T=\pol,\qquad X=YY\T=U\sqrt\Sigma e^K\sqrt\Sigma U\T .
+\end{equation}
+For $N=n+2m$, write $\cent=\{m+1,\ldots,N-m\}$ and let $Y_{\cent}$
+consist of those rows. The $(m+r,m+s)$ entry of $\pol$ equals one exactly
+when $r+s\ge n+1$. Therefore
+\begin{equation}\label{eq:block}
+ T_n=Y_{\cent}(\sg Y_{\cent}\T J_n),\qquad
+ \gamma_2(T_n)\le\max_{i\in\cent}X_{ii}.
+\end{equation}
+Indeed, the column lengths of the right factor are the row lengths
+of the left factor in reverse order. The product of the two maxima
+is the maximum \emph{squared} length.
+
+\paragraph{Choice of scales.}
+Throughout this section put
+\begin{equation}\label{eq:scales}
+ \ell=\ln n,\quad m=\lceil n/\ell^4\rceil,\quad N=n+2m,\quad
+ M=\lceil\ell^8\rceil,\quad L=\lceil\ell^{16}\rceil,\quad
+ p=\ln(M+1),\quad \mu=\mu_N .
+\end{equation}
+For sufficiently large $n$, $M+1<L$ and $N-L+1>2M$. Also
+$\mu\asymp\ell$, $\ln L=O(p)$ and $p=o(\mu)$.
+Use the SVD at dimension $N$. For $i\in\cent$ put
+$\alpha=\alpha_i$ and $v_k=\sqrt{\sigma_k}U_{ik}
+=2\sqrt{\sigma_k/H}\sin((k-1/2)\alpha)$. Thus
+$\norm v_2^2=a_i$ and $X_{ii}=v\T e^K v$.
+Since $\alpha\ge2\pi(m+1)/H$ and $\pi-\alpha\ge\pi(2m+1)/H$,
+we have $\sin\alpha\gtrsim\ell^{-4}$. All estimates below are uniform
+in $i\in\cent$. Matrix norms without subscripts are spectral norms.
+
+\begin{lemma}\label{lem:rotation}
+With \eqref{eq:scales}, there exists a single real symmetric $K$ anticommuting
+with $\sg$ such that
+\[
+ \max_{i\in\cent}\left|X_{ii}-\mu-\frac{1}{8\mu}\right|
+ =O(p^3/\mu^2).
+\]
+\end{lemma}
+\begin{proof}
+We first identify the fluctuation to cancel. We then construct the low block
+from its square, so that the high block can compensate for the first harmonic
+introduced by the low block.
+
+\paragraph{Finite cosine coefficients.}
+Write $\odd_M=\{d\in\odd:d\le M\}$,
+$c_d=-q_d$ and $f=f(\alpha)=\sum_{d\in\odd_M} c_d\cos(d\alpha)$.
+The weights $q_d=1/[H\sin(\pi d/(2H))]$ decrease and lie between
+$2/(\pi d)$ and $1/d$. Any consecutive sum of odd-frequency exponentials
+has modulus at most $1/\sin\alpha$. Summation by parts bounds the omitted
+tail in \eqref{eq:weights} by $O(1/(M\sin\alpha))$. Since $D-\mu=-\mu/H$,
+\begin{equation}\label{eq:profile}
+ a_i=\mu+f+O(\ell^{-4}),\qquad \sup_{\alpha\in\R}|f(\alpha)|=O(p).
+\end{equation}
+Only the first estimate requires the central restriction.
+Let $\mathcal E=\{2,4,\ldots,2M\}$. Write
+\begin{align}
+ f^2&=C_0+\sum_{s\in\mathcal E}\beta_s\cos(s\alpha), \notag\\
+ C_0&=\frac12\sum_{d\in\odd_M}q_d^2
+ =\frac14-\frac1{4H^2}-\frac12\sum_{d\in\odd\setminus\odd_M}q_d^2
+ =\frac14+O(M^{-1}).\label{eq:c0}
+\end{align}
+Here we used \eqref{eq:parseval} and the square-summable tail.
+For positive even $s$ the product formula gives
+\[
+ \beta_s=\frac12\sum_{\substack{d,e\in\odd_M\\d+e=s}}c_dc_e
+          +\sum_{\substack{d\in\odd_M\\d+s\in\odd_M}}c_dc_{d+s},
+ \qquad |\beta_s|\lesssim\frac{\ln(s+1)}s.
+\]
+Indeed, summing $1/[j(s-j)]$ over $1\le j<s$ and $1/[j(j+s)]$
+over $j\ge1$ gives $2H_{s-1}/s$ and $H_s/s$ respectively, where $H_j$
+denotes the $j$th harmonic number. Empty sums vanish.
+
+\paragraph{Low frequencies.}
+Define $g_s=-\beta_s/(2\mu)$ and
+$G=\sum_{s\in\mathcal E}g_s=(C_0-f(0)^2)/(2\mu)=O(p^2/\mu)$.
+Set all entries of $K_0$ to zero except for the symmetric pairs
+\[
+ (K_0)_{j,j+1}=(K_0)_{j+1,j}
+ =-\frac{H g_{2j}}{4\sqrt{\sigma_j\sigma_{j+1}}},\qquad 1\le j\le M.
+\]
+Each pair joins opposite signs of $\sg$. Its contribution to $v\T K_0v$
+is $g_{2j}[\cos(2j\alpha)-\cos\alpha]$. Thus
+\begin{equation}\label{eq:low}
+ v\T K_0v=\frac{C_0-f^2}{2\mu}-G\cos\alpha.
+\end{equation}
+The linear term is $O(p^2/\mu)$ uniformly. In particular $G\cos\alpha$
+must be retained until the two blocks are combined.
+Since $\sigma_j\asymp H/j$, the entries are $O(j|g_{2j}|)=O(p/\mu)$.
+There are at most two per row, so $\norm{K_0}=O(p/\mu)$.
+The squared mass $\sum_{k\le M+1}v_k^2$ is at most
+$(4/H)\sum_{k\le M+1}\sigma_k=O(p)$. The exponential series restricted
+to this support then gives
+\begin{equation}\label{eq:lowerr}
+ |v\T(e^{K_0}-I-K_0)v|\lesssim p\norm{K_0}^2e^{\norm{K_0}}
+ =O(p^3/\mu^2).
+\end{equation}
+
+\paragraph{High frequencies.}
+Let $B=\{L,\ldots,N\}$ and $z=v_B$. Define
+\[
+ \mu_B=\frac2H\sum_{k\in B}\sigma_k
+ =D-\sum_{k<L}q_{2k-1}=\mu+O(p)\asymp\mu .
+\]
+An expansion of the squared sines followed by the same summation by parts
+as in \eqref{eq:profile} gives
+\begin{equation}\label{eq:deltaB}
+ \delta=\norm z_2^2-\mu_B=-\sum_{k\in B}q_{2k-1}\cos((2k-1)\alpha)
+ =O(1/(L\sin\alpha))=O(\ell^{-12}).
+\end{equation}
+For $d\in\odd_M$, let $W_d=(\ind_{\{|k-j|=d\}})_{k,j\in B}$.
+On $B$ define
+\begin{equation}\label{eq:shift}
+ K_1=\sum_{d\in\odd_M}t_dW_d,\quad
+ t_d=\frac{-c_d+G\ind_{\{d=1\}}}{2\mu_B},\quad
+ \kappa=2\sum_{d\in\odd_M}t_d\cos(d\alpha)
+       =\frac{-f+G\cos\alpha}{\mu_B}.
+\end{equation}
+We also write $K_1$ for its zero extension. All offsets are odd, so this
+block too anticommutes with $\sg$. Since $\norm{W_d}\le2$ and
+$\sum_d|t_d|=O(p/\mu)$, both $\norm{K_1}$ and $|\kappa|$ are $O(p/\mu)$.
+
+\paragraph{Shift errors including the two edges.}
+We claim that
+\begin{equation}\label{eq:edge}
+ \norm{(W_d-2\cos(d\alpha)I)z}_2
+ \lesssim (d/L)\sqrt\mu+\sqrt{d/L},\qquad d\in\odd_M .
+\end{equation}
+At $L+d\le k\le N-d$, the sum of the two shifted sines is exactly
+$2\cos(d\alpha)\sin((k-1/2)\alpha)$. For the weights, extend $\sigma_x$
+to real $x\in[L,N]$. Then
+\[
+ |(\ln\sqrt{\sigma_x})'|
+ =\frac{\pi}{2H}\cot\frac{(x-1/2)\pi}{H}\le\frac1{2(x-1/2)}.
+\]
+Consequently $\sqrt{\sigma_{k\pm d}/\sigma_k}=1+O(d/L)$ for present
+neighbors. Factoring out $\sqrt{\sigma_k}$ and bounding each sine by one
+bounds the interior coordinate error by $C(d/L)\sqrt{\sigma_k/H}$,
+even when $v_k$ vanishes. Its squared sum is $O((d/L)^2\mu)$.
+At the first and last $d$ indices, every contributing coordinate is
+$O(L^{-1/2})$. The squared error there is $O(d/L)$ in total. Taking square
+roots gives \eqref{eq:edge}.
+
+\paragraph{Error propagation.}
+Let $r=(K_1-\kappa I)z$. Equations \eqref{eq:shift} and \eqref{eq:edge}
+imply
+\[
+ \sqrt\mu\,\norm r_2\lesssim p\left(\frac ML+\sqrt{\frac{M}{\mu L}}\right)
+ =O(p\ell^{-9/2}).
+\]
+Using \eqref{eq:deltaB}, symmetry and $\norm z_2=O(\sqrt\mu)$, we get
+\begin{align}
+ z\T K_1 z-\kappa\mu_B
+ &=z\T r+\kappa\delta=O(p\ell^{-9/2}),\label{eq:first}\\
+ z\T K_1^2z-\kappa^2\mu_B
+ &=r\T(K_1+\kappa I)z+\kappa^2\delta=O(p^2\ell^{-11/2}).\label{eq:second}
+\end{align}
+Both errors are $O(p^3/\mu^2)$. To replace the quadratic term, use
+$|f|=O(p)$, $|G|=O(p^2/\mu)$ and $|\mu_B-\mu|=O(p)$ to obtain
+\[
+ \kappa^2\mu_B-\frac{f^2}{\mu}
+ =f^2\left(\frac1{\mu_B}-\frac1\mu\right)
+   +\frac{-2fG\cos\alpha+G^2\cos^2\alpha}{\mu_B}
+ =O(p^3/\mu^2).
+\]
+The cubic and higher terms cost at most
+$\norm z_2^2\norm{K_1}^3e^{\norm{K_1}}/6=O(p^3/\mu^2)$. Hence
+\begin{equation}\label{eq:high}
+ z\T(e^{K_1}-I)z=-f+G\cos\alpha+\frac{f^2}{2\mu}+O(p^3/\mu^2).
+\end{equation}
+
+\paragraph{Cancellation.}
+Put $K=K_0+K_1$. The supports are disjoint, so $K_0K_1=K_1K_0=0$
+and $e^K-I=(e^{K_0}-I)+(e^{K_1}-I)$. Adding \eqref{eq:low},
+\eqref{eq:lowerr} and \eqref{eq:high} yields
+\begin{align*}
+ X_{ii}
+ &=a_i+\left(\frac{C_0-f^2}{2\mu}-G\cos\alpha\right)
+       +\left(-f+G\cos\alpha+\frac{f^2}{2\mu}\right)+O(p^3/\mu^2)\\
+ &=\mu+\frac1{8\mu}+O\!\left(\ell^{-4}+\frac1{M\mu}+\frac{p^3}{\mu^2}\right)
+ =\mu+\frac1{8\mu}+O(p^3/\mu^2),
+\end{align*}
+by \eqref{eq:profile} and \eqref{eq:c0}. The constants are independent of
+the retained index, which proves the lemma.
+\end{proof}
+
+\paragraph{Returning to dimension $n$.}
+From \eqref{eq:mu} and $m/n=O(\ell^{-4})$,
+$\mu_N-\mu_n=O(\ell^{-4}+\ell/n)$. Lemma~\ref{lem:rotation} and
+\eqref{eq:block} therefore give $\gamma_2(T_n)\le\mu_n+1/(8\mu_n)+O(E_n)$.
+Together with \eqref{eq:lower}, $\gamma_F\le\gamma_2$ and
+$1/(8\mu_n)=\pi/(8\ell)+O(\ell^{-2})$, this proves \eqref{eq:main}.
+We next compress the same factors to obtain the triangular realization.
+
+\section{Causal factors and triangular truncation}
+\paragraph{Known horizon.}
+For any $T_n=LR$, the columns of $R$ are independent. Orthogonalize them
+from the last to the first, keeping the original index order, to obtain
+$R=WC$ with $W\T W=I_n$ and $C$ invertible lower triangular.
+Then $LW=T_n C^{-1}$ is also lower triangular. Each column of $C$
+has its original norm, and $\norm{xW}_2^2=xWW\T x\T\le\norm{x}_2^2$
+for each row $x$ of $L$. This proves the last part of
+Theorem~\ref{thm:main}. For a known horizon, both multiplications can be
+performed causally. The argument gives no uniform memory bound as $n$ grows.
+
+\begin{corollary}\label{cor:schur}
+On complex $n\times n$ matrices equipped with the spectral norm, let
+$P_n(X)=T_n\circ X$ denote entrywise lower triangular truncation,
+including the diagonal, and let $P_n^{<}$ omit the diagonal. Then
+$\norm{P_n}=\gamma_2(T_n)$ and, for $n\ge2$, $\norm{P_n^{<}}=\norm{P_{n-1}}$.
+For either $P=P_n$ or $P=P_n^{<}$,
+\[
+ \norm P=A_n+\frac\pi{8\ln n}+O(E_n).
+\]
+\end{corollary}
+\begin{proof}
+The Schur multiplier theorem \cite[Theorem~1.1]{dd}, by rescaling, identifies
+the induced norm with the infimum of the products of the maximal vector
+lengths in representations $(T_n)_{ij}=\langle u_i,v_j\rangle$.
+Only the span of $2n$ vectors is needed. For a real mask, concatenating the
+real and imaginary parts of each vector preserves its norm and takes
+the real part of each inner product, leaving the entries unchanged.
+Conversely a real representation is also complex. This proves the first
+equality. For $n\ge2$ extract rows $2,\ldots,n$ and columns $1,\ldots,n-1$.
+Strict truncation acts on this block by $P_{n-1}$ and gives zero elsewhere.
+Extraction is contractive and zero extension is isometric, giving both norm
+inequalities and hence equality with $\norm{P_{n-1}}$.
+The explicit terms in \eqref{eq:main} change by $O(1/n)$ when $n$ is
+replaced by $n-1$, and $E_{n-1}\sim E_n$.
+\end{proof}
+
+\paragraph{A direct check of the asymptotic bounds.}
+At dimension $n$ take $Q=UV\T$ and $b$ as in \eqref{eq:lower}.
+Then $\ind\T P_n(Q)=b\T$, where $\ind$ is the all-ones vector, so
+$\norm{P_n}\ge\norm b_2/\sqrt n$. Conversely, for $T_n=LR$, define
+$F e_i=e_i\otimes L_{i,:}\T$ and $G e_j=e_j\otimes R_{:,j}$ on the
+coordinate vectors. Then $P_n(Z)=F^*(Z\otimes I)G$ and
+$\norm F=r(L)$, $\norm G=c(R)$. This gives the same expansion directly.
+The Schur multiplier theorem above also supplies the exact finite identity.
+
+\section{Scope of the construction and numerical checks}
+The proof uses $L=\lceil(\ln n)^{16}\rceil$ as a spectral cutoff.
+For $n=65\,526$, it exceeds $5\times10^{16}$. The separation in \eqref{eq:scales}
+holds for sufficiently large $n$. At practical sizes we test the algebra with smaller
+cutoffs. These calculations do not measure the optimal finite costs.
+
+Two programs square the cosine polynomial independently by Laurent
+convolution and by quadrature on a uniform midpoint grid. At $N=64,127,256,513,1024$ the latter check forms
+the entire product in \eqref{eq:factor}. Its largest entrywise residual with
+the finite weights was below $1.5\times10^{-13}$. At $N=65\,536$, $M=63$,
+$L=1024$, we checked only an $85\times85$ principal submatrix, including
+the endpoints and the two boundaries of the retained block for $m=5$.
+The product residual was below $7.3\times10^{-12}$. In contrast, the largest
+absolute deviation of $X_{ii}$ from $\mu_N+C_0/(2\mu_N)$ on these 85
+indices was about $1.95$. Appendix~\ref{app:finite} separates boundary and interior deviations.
+
+The recurrence in Appendix~\ref{app:profile} gives a variance of
+$0.249998311629$ at $N=10^7$. This check uses only diagonal data.
+The commutator identity of Appendix~\ref{app:rms} and the reverse
+orthogonalization were checked separately on small matrices, including
+five cases with padding widths between 2 and 37. Appendix~\ref{app:finite}
+retains the comparison of the earlier explicit constructions with NSR.
+
+\appendix
+\section{Diagonal identities for the alternative constructions}\label{app:profile}
+We record the identities from \cite{v1} needed in the next two appendices.
+Here $S(t)$ denotes a scalar trigonometric sum on $0<t<H$.
 \begin{lemma}\label{lem:profile}
 Let $a_i$ be the squared length of row $i$ of $U\sqrt\Sigma$, and $b_i$
 that of column $i$ of $\sqrt\Sigma V\T$. Then $b_i=a_{N+1-i}$. With $a_0=0$,
@@ -188,107 +511,93 @@ $\sigma_k\sin(\theta_k/2)=1/2$ gives \eqref{eq:pair}. Likewise
 Since $2N=H-1$, the two values of $2S(t)$ in order are
 $\csc(\pi t/H)+1$ and $\csc(\pi t/H)-1$. Both angles are in $(0,\pi)$.
 \end{proof}
-
-\section{A lower bound from the diagonal}
-
-Take $N=n$ in the singular value decomposition above, and put $H=2n+1$.
-We first record an exact identity for the diagonal in the right singular
-vector basis.
-
-\begin{lemma}\label{lem:diagonal-variance}
-For every integer $n\ge1$, let $W_{jk}=V_{jk}^2$ and
-$J=\mathbf{1}\mathbf{1}\T$. Then
-\begin{equation}\label{eq:diagonal-gram}
- W\T W=\frac{I+2J}{2n+1}.
+\section{An independent upper bound for the RMS cost}\label{app:rms}
+Column normalization gives a smaller remainder for the RMS cost alone.
+\begin{equation}\label{eq:rmsbetter}
+ \gamma_F(T_n)=\mu_n+\frac1{8\mu_n}
+   +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right).
 \end{equation}
-Consequently, for any $\lambda=(\lambda_1,\ldots,\lambda_n)\T\in\R^n$, if
-$d=\diag(V\diag(\lambda)V\T)$ and
-$\bar\lambda=n^{-1}\sum_k\lambda_k$, then
-\[
- \frac1n\sum_j(d_j-\bar\lambda)^2
- =\frac1{2n+1}\left(\frac1n\sum_k\lambda_k^2-\bar\lambda^2\right).
-\]
-\end{lemma}
-\begin{proof}
-Set $C_{jk}=\cos((2j-1)\theta_k)$. The double-angle identity gives
-$W=2(J+C)/H$. The trigonometric sum
-\[
- \sum_{j=1}^n\cos((2j-1)t)=\frac{\sin(2nt)}{2\sin t}
-\]
-gives $C\T\mathbf{1}=\mathbf{1}/2$, since
-$H\theta_k=(2k-1)\pi$ and $2n=H-1$.
-Apply the same sum to $\theta_k-\theta_\ell$ and
-$\theta_k+\theta_\ell$, treating the zero difference separately.
-Every nonzero frequency is $2r\pi/H$ with $0<|r|<H$, and its sum is
-$-1/2$. Thus
-\[
- (C\T C)_{k\ell}=\frac H4\delta_{k\ell}-\frac12,
- \qquad
- W\T W=\frac4{H^2}
- \left(nJ+\frac12J+\frac12J+\frac H4I-\frac12J\right)
- =\frac{I+2J}{H}.
-\]
-Orthogonality of $V$ gives
-$W\mathbf{1}=W\T\mathbf{1}=\mathbf{1}$.
-The vector $\lambda-\bar\lambda\mathbf{1}$ is orthogonal to
-$\mathbf{1}$, so \eqref{eq:diagonal-gram} yields
-\[
- \norm{d-\bar\lambda\mathbf{1}}_2^2
- =\frac1H\norm{\lambda-\bar\lambda\mathbf{1}}_2^2.
-\]
-Division by $n$ proves the claim.
-\end{proof}
+This argument controls the average squared length of the rows.
+Use the padding $m,N$ of \eqref{eq:scales} and set $B=(T_N\T T_N)^{1/2}$.
 
-Let $b_j=(V\Sigma V\T)_{jj}$, as in Lemma~\ref{lem:profile}.
-Since $\sum_k\sigma_k=n\mu_n$ and
-$\sum_k\sigma_k^2=\norm{T_n}_F^2=n(n+1)/2$, the lemma gives
-\begin{equation}\label{eq:variance-exact}
- v_n:=\frac1n\sum_j(b_j-\mu_n)^2
- =\frac{(n+1)/2-\mu_n^2}{2n+1}
- =\frac14-\frac{\mu_n^2-\tfrac14}{2n+1}.
+\paragraph{Decay of the inverse.}
+For $i\ne j$ write $d=|i-j|$ and $s=i+j-1$. The SVD gives
+\[
+ (B^{-1})_{ij}=\frac4H\sum_{k=1}^N\sin(\theta_k/2)
+ \big(\cos(d\theta_k)+\cos(s\theta_k)\big).
+\]
+For half-integers $t$ in $(0,H)$, $2S(t)=\csc(\pi t/H)-\sin(\pi t)$.
+For $r=d,s$ the sum with just $\cos(r\theta_k)$ equals
+$[S(r+1/2)-S(r-1/2)]/2$. As $s-d=2\min(i,j)-1$ is odd,
+the alternating terms cancel. We obtain
+\[
+ (B^{-1})_{ij}=\frac{F(d)+F(s)}H,\qquad
+ F(r)=\csc\frac{(r+1/2)\pi}{H}-\csc\frac{(r-1/2)\pi}{H}.
+\]
+Here $s\ge d+1$ and $H-s=2(N-\max(i,j))+d+2$. Throughout both
+difference intervals, $\min(t,H-t)\ge d/2$. The derivative of
+$\csc(\pi t/H)$ has magnitude at most $\pi H/d^2$ there, by concavity
+of sine. Hence $|(B^{-1})_{ij}|\le 2\pi/d^2$.
+
+\paragraph{Clipped normalization.}
+Put $p_i=\min(\max(i,m+1),N-m)$, $d_i=\sqrt{b_{p_i}}$ and
+$D_*=\diag(d_i)$. The factors
+\[
+ L_*=T_ND_*B^{-1/2},\qquad R_*=B^{1/2}D_*^{-1}
+\]
+multiply to $T_N$. Every retained column has squared length $b_i/d_i^2=1$.
+Restricting to the central rows and columns therefore gives
+$\gamma_F(T_n)^2\le\norm{L_*}_F^2/n$, using the full left factor on the right.
+Expanding the trace gives
+\begin{equation}\label{eq:comm}
+ \norm{L_*}_F^2=\tr(D_*^2B)
+ -\frac12\sum_{i,j=1}^N(d_i-d_j)^2(B^{-1})_{ij}(B^2)_{ij}.
 \end{equation}
-In particular, $v_n=1/4+O((\ln n)^2/n)$ by \eqref{eq:mu}.
-
-Put $Q=UV\T$. The diagonal of $Q\T T_n$ is $b$.
-For any factorization $T_n=LR$ and any unit vector $w\in\R^n$,
-Frobenius Cauchy--Schwarz gives
+Indeed, the left side is $\tr(B^{-1}D_*B^2D_*)$, and
+$\sum_j(B^{-1})_{ij}(B^2)_{ij}=b_i$ by symmetry.
+Since $0\le b_i\le2D$ by \eqref{eq:weights}, at most $2m$ changed entries give
 \[
- |b\T w|
- =|\tr(Q\T LR\diag(w))|
- \le \norm{Q\T L}_F\,\norm{R\diag(w)}_F
- \le \norm{L}_F c(R).
+ \frac1n\tr(D_*^2B)
+ =\frac Nn\big(\mu_N^2+\Var(b)\big)+O(m\ell^2/n)
+ =\mu_n^2+\frac14+O(\ell^{-2}).
 \]
-Here $Q$ is orthogonal and
-$\norm{R\diag(w)}_F^2
-=\sum_j w_j^2\norm{R_{:,j}}_2^2\le c(R)^2$.
-Choosing $w=b/\norm b_2$ and taking the infimum over factorizations gives,
-for every $n\ge1$,
-\begin{equation}\label{eq:variance}
- \gamma_F(T_n)^2
- \ge \frac1n\sum_j b_j^2
- =\mu_n^2+v_n
- =\frac{2n}{2n+1}\mu_n^2+\frac{n+1}{2(2n+1)}.
-\end{equation}
-Rationalizing and using $\mu_n\sim(\ln n)/\pi$ yields
+We used \eqref{eq:variance}, $\mu_N-\mu_n=O(\ell^{-4}+\ell/n)$ and
+$N/n=1+O(\ell^{-4})$.
+
+\paragraph{The correction in \eqref{eq:comm}.}
+By reflection and \eqref{eq:slope}, $\min_i b_{p_i}=a_{m+1}$.
+Since $\sin x\le x$, each increment of $a_i$ is at least
+$1/((2i-1/2)\pi)$, so $a_{m+1}\gtrsim\ln(m+1)\asymp\ell$.
+Rationalizing the square roots gives
+$(d_i-d_j)^2\lesssim |b_{p_i}-b_{p_j}|^2/\ell$.
+The same slope formula gives
+$|b_{r+1}-b_r|\lesssim 1/r+1/(N-r)$ for $1\le r<N$.
+After clipping, only increments with $m+1\le r<N-m$ remain. Thus
 \[
- (\ln n)(\sqrt{\mu_n^2+v_n}-\mu_n)
- =\frac{(\ln n)v_n}{\sqrt{\mu_n^2+v_n}+\mu_n}
- \longrightarrow\frac{\pi}{8}.
+ |b_{p_i}-b_{p_{i+h}}|
+ \lesssim \ln\left(1+\frac h{\max(m,i)}\right)
+         +\ln\left(1+\frac h{\max(m,N+1-i-h)}\right).
 \]
-Since the root mean square row norm is at most the maximum,
-$\gamma_F(T_n)\le\gamma_2(T_n)$. Hence
-\begin{equation}\label{eq:second-order-lower}
- \liminf_{n\to\infty}(\ln n)(\gamma_s(T_n)-\mu_n)\ge\frac{\pi}{8},
- \qquad s\in\{2,F\}.
-\end{equation}
-The same lower limit holds with $\mu_n$ replaced by $A_n$, since
-$(\ln n)(\mu_n-A_n)=o(1)$.
+For the first term sum at most $h$ increments starting at $\max(m+1,i)$
+using $1/r\le2\ln(1+1/r)$. Reflection gives the other term.
+For $h\le m$, the sum over $1\le i\le N-h$ of the first squared logarithm
+is $O(h^2/m)$ by $\ln(1+x)\le x$. For $h>m$ it is at most
+$\int_0^\infty\ln^2(1+h/x)\,\dd x=O(h)$ by monotonicity and scaling.
+The integral converges by logarithmic growth at zero and quadratic decay
+at infinity. The reflected sum is identical. Hence
+\[
+ \sum_{i<j}\frac{|b_{p_i}-b_{p_j}|^2}{(j-i)^2}
+ \lesssim\sum_{h=1}^{N-1}\min(1/m,1/h)=O(1+\ln(N/m)).
+\]
+As $(B^2)_{ij}=N+1-\max(i,j)\le N$, inverse decay bounds the absolute
+correction in \eqref{eq:comm} divided by $n$ by
+$O((N/n)(1+\ln(N/m))/\ell)=O((\ln\ell)/\ell)$.
+Together with \eqref{eq:lower}, this gives
+$\gamma_F(T_n)^2=\mu_n^2+1/4+O((\ln\ell)/\ell)$.
+Taking square roots proves \eqref{eq:rmsbetter}.
 
-
-
-\section{An exact correction with pointwise norm bounds}
-We prove the following finite upper bound. The padding $m$ may be chosen
-after the bound has been established.
+\section{An exact correction with pointwise norm bounds}\label{app:finitebound}
+We now give the bound from \cite{v1} with explicit constants for every padding width.
 \begin{lemma}\label{lem:upper}
 For integers $n,m\ge1$, let $N=n+2m$ and $W=\mu_N+1/(4m)$. There exists a
 factorization $T_n=LR$ with
@@ -315,7 +624,7 @@ their squared lengths satisfy
  a_{m+r}/d^2 &\le (W+h)/d^2=W-h^2/(4Wd^2),\label{eq:sl}\\
  b_{m+r}d^2 &\le (W-h)d^2=W-3h^2/(4W)-h^3/(4W^2).\label{eq:sr}
 \end{align}
-Both algebraic identities hold for $|h|\le W$. The preceding inequalities need not be equalities.
+Both algebraic identities hold for $|h|\le W$. The preceding inequalities can be strict.
 
 \paragraph{Factoring the residual.}
 Write $x_+=\max(x,0)$ and $x_-=\max(-x,0)$. Since $h_i$ is nondecreasing,
@@ -341,7 +650,7 @@ $\ind_{\{s\ge q((h_i)_-)\}}$ and $\ind_{\{s<q((h_j)_-)\}}$.
 In each copy multiply the row by $(4+(h_i)_\pm)/(d_i\sqrt{8W})$
 and the column by $(4+(h_j)_\pm)/\sqrt{8W}$, taking the corresponding sign.
 Their inner products sum to \eqref{eq:delta} by \eqref{eq:kernel}.
-This is a finite factorization: partition at all the distinct breakpoints
+For a finite factorization, partition at all the distinct breakpoints
 and replace each function by its values on the intervals times the square
 roots of their lengths.
 
@@ -367,389 +676,21 @@ For $n\ge2$ choose $m=\lceil\ln n\rceil$. Since $\ln(N/n)=O((\ln n)/n)$,
  \gamma_2(T_n)\le\sqrt{(W+24/W)(W+6/W)}
  \le W+15/W=\mu_n+O(1/\ln n).
 \]
-Together with \eqref{eq:variance} and $(\ln n)/n=o(1/\ln n)$, this proves
-the two-sided order bounds in Theorem~\ref{thm:main}. The next section
-determines the coefficient for the mean cost.
+This explicit finite estimate from \cite{v1} recovers the order of the
+excess without the spectral cutoffs of Section~\ref{sec:rotation}.
 
-\section{The exact next term for the mean cost}\label{sec:mean-next}
-
-The diagonal variance bound is asymptotically attained for the mean cost.
-The upper bound below normalizes the positive polar factor on a central
-block and clips the normalization near the two ambient endpoints.
-
-\begin{theorem}\label{thm:mean-next}
-As $n\to\infty$,
-\begin{align}
- \gamma_F(T_n)^2
- &=\mu_n^2+\frac14
-   +O\!\left(\frac{\ln\ln n}{\ln n}\right),
- \label{eq:mean-next-squared}\\
- \gamma_F(T_n)
- &=A_n+\frac{\pi}{8\ln n}
-   +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right).
- \label{eq:mean-next}
-\end{align}
-In particular,
-\[
- \lim_{n\to\infty}(\ln n)\bigl(\gamma_F(T_n)-\mu_n\bigr)
- =\frac{\pi}{8}.
-\]
-\end{theorem}
-
-We first establish two estimates used in the construction.
-
-\begin{lemma}[Inverse polar kernel]\label{lem:inverse-polar-kernel}
-Let $A=(T_N\T T_N)^{1/2}$ and $K=A^{-1}$.
-There is an absolute constant $C$ such that
-\[
- |K_{ij}|\le \frac{C}{(i-j)^2}\qquad(i\ne j).
-\]
-More explicitly, with $H=2N+1$ and
-\[
- \Delta_H(\ell)=
- \csc\frac{\pi(\ell+1/2)}H
- -\csc\frac{\pi(\ell-1/2)}H,
-\]
-one has
-\begin{equation}\label{eq:inverse-polar-kernel}
- K_{ij}=\frac{\Delta_H(i-j)+\Delta_H(i+j-1)}H.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Use the singular value decomposition from Section~\ref{sec:svd} and put
-$\theta_k=(2k-1)\pi/H$. Since
-$K=V\Sigma^{-1}V\T$, the product-to-sum identity gives
-\[
- K_{ij}=F(i-j)+F(i+j-1),\qquad
- F(\ell)=\frac4H\sum_{k=1}^N
-             \sin(\theta_k/2)\cos(\ell\theta_k).
-\]
-For integer $\ell$ the two frequencies $\ell+1/2$ and $1/2-\ell$
-are half-integers. The geometric sum in Lemma~\ref{lem:profile}
-applies to both, since neither is a multiple of $H$. Using the oddness
-of $S$, we obtain
-\[
- F(\ell)=\frac2H\bigl(S(\ell+1/2)-S(\ell-1/2)\bigr)=\frac1H\bigl(\Delta_H(\ell)-2(-1)^\ell\bigr).
-\]
-The integers $i-j$ and $i+j-1$ have opposite parity, proving
-\eqref{eq:inverse-polar-kernel}.
-
-For $0<t<H$, the elementary lower bound for sine gives
-\[
- \left|\frac{d}{dt}\csc\frac{\pi t}H\right|
- \le \frac{\pi H}{4\min(t,H-t)^2}.
-\]
-Consequently, for integers $1\le\ell\le H-1$,
-\[
- \frac{|\Delta_H(\ell)|}{H}
- \le
- \frac{C}{\min(\ell,H-\ell)^2}.
-\]
-Also $\Delta_H(-\ell)=\Delta_H(\ell)$.
-If $d=|i-j|\ge1$, then $d\le N-1$ and
-\[
- \min(i+j-1,H-i-j+1)\ge d+1.
-\]
-Applying these estimates to the two terms in
-\eqref{eq:inverse-polar-kernel} proves the asserted bound.
-\end{proof}
-
-For a real sequence $f=(f_i)_{i=1}^N$, write
-\[
- \mathcal E_N(f)=
- \sum_{1\le i<j\le N}\frac{(f_i-f_j)^2}{(i-j)^2}.
-\]
-
-\begin{lemma}[Clipped logarithmic energy]\label{lem:clipped-log-energy}
-For integers $1\le M\le N$, let $p_i=\ln\max(i,M)$.
-Then
-\[
- \mathcal E_N(p)\le C\left(1+\ln\frac NM\right)
-\]
-for an absolute constant $C$.
-The same bound holds for the reflected sequence $p_{N+1-i}$.
-\end{lemma}
-
-\begin{proof}
-The function
-\[
- f(t)=\frac{\ln^2(1+t)}{t^2},\qquad t>0,
-\]
-is nonincreasing and integrable on $(0,\infty)$.
-For $i\ge M$, comparison with its integral gives
-\[
- \sum_{j=i+1}^N\frac{(p_j-p_i)^2}{(j-i)^2}
- =
- \sum_{d=1}^{N-i}\frac{\ln^2(1+d/i)}{d^2}
- \le \frac1i\int_0^\infty f(t)\,dt
- \le \frac Ci.
-\]
-Summing over $i\ge M$ contributes at most
-$C(1+\ln(N/M))$.
-
-Pairs within $\{1,\ldots,M\}$ contribute zero.
-For the remaining pairs, write $j=M+d$, where $d\ge1$.
-Then
-\[
- \sum_{i=1}^{M-1}\frac1{(j-i)^2}
- \le \min\left(\frac1d,\frac{M}{d^2}\right).
-\]
-For $1\le d\le M$, use $\ln(1+d/M)\le d/M$ to obtain
-\[
- \sum_{d=1}^M
- \ln^2(1+d/M)\min\left(\frac1d,\frac{M}{d^2}\right)
- \le \sum_{d=1}^M\frac d{M^2}\le C.
-\]
-For $d>M$, the corresponding sum is at most
-\[
- \sum_{d>M}\frac{M\ln^2(1+d/M)}{d^2}
- =\frac1M\sum_{d>M}f(d/M)
- \le \int_1^\infty f(t)\,dt\le C.
-\]
-This proves the claim. Reflection preserves $\mathcal E_N$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:mean-next}]
-We take $n$ sufficiently large and set
-\[
- m=\left\lceil\frac{n}{(\ln n)^4}\right\rceil,\qquad
- N=n+2m,\qquad J=\{m+1,\ldots,N-m\}.
-\]
-Throughout this proof, put
-\[
- A=(T_N\T T_N)^{1/2},\qquad G=A^2,\qquad K=A^{-1},
- \qquad b_i=A_{ii}.
-\]
-Define the clipped sequence
-\[
- g_i=
- \begin{cases}
-  b_{m+1},&1\le i\le m,\\
-  b_i,&m+1\le i\le N-m,\\
-  b_{N-m},&N-m+1\le i\le N,
- \end{cases}
- \qquad
- s_i=\sqrt{g_i},\qquad D=\diag(s_1,\ldots,s_N).
-\]
-
-\paragraph{An exact factorization.}
-Set
-\[
- \widehat L=T_NDA^{-1/2},\qquad
- \widehat R=A^{1/2}D^{-1}.
-\]
-Their product is $T_N$.
-Let $L$ consist of the rows of $\widehat L$ indexed by $J$, and let $R$
-consist of the columns of $\widehat R$ indexed by $J$.
-Then $LR=T_n$, and every retained column satisfies
-\[
- \norm{R_{:,j}}_2^2=\frac{b_{m+j}}{g_{m+j}}=1,
- \qquad 1\le j\le n.
-\]
-It follows that
-\begin{equation}\label{eq:mean-clipped-factorization}
- \gamma_F(T_n)^2
- \le \frac{\norm L_F^2}{n}
- \le \frac{\norm{\widehat L}_F^2}{n}.
-\end{equation}
-
-\paragraph{The cost identity.}
-Since $GK=A$ and both $G$ and $K$ are symmetric,
-$\sum_jG_{ij}K_{ij}=b_i$.
-Using
-$s_is_j=(s_i^2+s_j^2)/2-(s_i-s_j)^2/2$, we obtain
-\begin{align}
- \frac1N\norm{\widehat L}_F^2
- &=\frac1N\tr(GDKD)\notag\\
- &=\frac1N\sum_i b_i g_i
-   -\frac1N\sum_{i<j}G_{ij}K_{ij}(s_i-s_j)^2.
- \label{eq:mean-clipped-cost}
-\end{align}
-Here $0<G_{ij}=N+1-\max(i,j)\le N$.
-Lemma~\ref{lem:inverse-polar-kernel} therefore gives
-\begin{equation}\label{eq:mean-clipped-cost-bound}
- \frac1N\norm{\widehat L}_F^2
- \le \frac1N\sum_i b_i g_i+C\mathcal E_N(s).
-\end{equation}
-
-\paragraph{Controlling the normalization energy.}
-Lemma~\ref{lem:profile}, together with
-$\sin x\ge (2/\pi)\min(x,\pi-x)$ on $[0,\pi]$, implies
-\begin{equation}\label{eq:mean-profile-bounds}
- \max_i b_i\le C\ln N,\qquad
- 0\le b_i-b_{i+1}
- \le C\left(\frac1i+\frac1{N-i}\right)
- \quad(1\le i<N).
-\end{equation}
-For a lower bound, \eqref{eq:slope} and $\sin x\le x$ give
-\[
- a_r-a_{r-1}
- \ge \frac1\pi
- \left(\frac1{2r-1/2}+\frac1{2r-3/2}\right)
- \ge \frac1{\pi r}.
-\]
-Reflection consequently yields
-\begin{equation}\label{eq:mean-clipped-minimum}
- \min_i g_i=b_{N-m}=a_{m+1}
- \ge \frac1\pi\sum_{r=1}^{m+1}\frac1r
- \ge c\ln m.
-\end{equation}
-
-Put $M=m+1$ and
-\[
- p_i=\ln\max(i,M),\qquad
- q_i=\ln\max(N+1-i,M).
-\]
-The nonzero increments of $g$ occur only for
-$M\le i\le N-M$.
-On these indices, \eqref{eq:mean-profile-bounds} and
-$\ln(1+1/k)\ge 1/(k+1)$ imply
-\[
- 0\le g_i-g_{i+1}
- \le C\bigl[(p_{i+1}-p_i)+(q_i-q_{i+1})\bigr].
-\]
-Outside this range the left side is zero, so the inequality holds at every
-index. Summation gives, for $i<j$,
-\[
- 0\le g_i-g_j
- \le C\bigl[(p_j-p_i)+(q_i-q_j)\bigr].
-\]
-By Lemma~\ref{lem:clipped-log-energy},
-\[
- \mathcal E_N(g)
- \le C\bigl(\mathcal E_N(p)+\mathcal E_N(q)\bigr)
- \le C\left(1+\ln\frac Nm\right).
-\]
-Finally,
-\[
- (s_i-s_j)^2
- =\frac{(g_i-g_j)^2}{(\sqrt{g_i}+\sqrt{g_j})^2}
- \le \frac{(g_i-g_j)^2}{4\min_k g_k}.
-\]
-Together with \eqref{eq:mean-clipped-minimum}, this proves
-\begin{equation}\label{eq:mean-normalization-energy}
- \mathcal E_N(s)
- \le C\frac{1+\ln(N/m)}{\ln m}
- =O\!\left(\frac{\ln\ln n}{\ln n}\right).
-\end{equation}
-
-\paragraph{The baseline and padding errors.}
-The sequences $g$ and $b$ differ at only $2m$ indices.
-Using \eqref{eq:mean-profile-bounds},
-\[
- \frac1N\sum_i b_i g_i
- =\frac1N\sum_i b_i^2
-  +O\!\left(\frac{m(\ln N)^2}{N}\right).
-\]
-The exact variance formula \eqref{eq:variance-exact} gives
-\[
- \frac1N\sum_i b_i^2
- =\mu_N^2+\frac14+O\!\left(\frac{(\ln N)^2}{N}\right).
-\]
-Since $m\ge1$, equations
-\eqref{eq:mean-clipped-factorization},
-\eqref{eq:mean-clipped-cost-bound} and
-\eqref{eq:mean-normalization-energy} now imply
-\[
- \gamma_F(T_n)^2
- \le \frac Nn\left[
- \mu_N^2+\frac14+
- O\!\left(
- \frac{m(\ln N)^2}{N}
- +\frac{1+\ln(N/m)}{\ln m}
- \right)\right].
-\]
-
-Our choice of $m$ satisfies
-\[
- \frac Nn=1+O((\ln n)^{-4}),\qquad
- \frac{m(\ln N)^2}{n}=O((\ln n)^{-2}).
-\]
-Moreover, \eqref{eq:mu} implies
-\[
- \mu_N-\mu_n
- =O((\ln n)^{-4})+O((\ln n)/n),
-\]
-and hence
-\[
- \frac Nn\left(\mu_N^2+\frac14\right)
- =\mu_n^2+\frac14+O((\ln n)^{-2}).
-\]
-We conclude that
-\[
- \gamma_F(T_n)^2
- \le \mu_n^2+\frac14
- +O\!\left(\frac{\ln\ln n}{\ln n}\right).
-\]
-On the other hand, \eqref{eq:variance} and
-\eqref{eq:variance-exact} give
-\[
- \gamma_F(T_n)^2
- \ge \mu_n^2+\frac14
- -O\!\left(\frac{(\ln n)^2}{n}\right).
-\]
-This proves \eqref{eq:mean-next-squared}.
-
-Since $\mu_n\sim(\ln n)/\pi$, expansion of the square root yields
-\[
- \gamma_F(T_n)
- =\mu_n+\frac1{8\mu_n}
- +O\!\left(\frac{\ln\ln n}{(\ln n)^2}\right).
-\]
-Finally, \eqref{eq:mu} gives
-$\mu_n=A_n+O((\ln n)/n)$ and
-$1/(8\mu_n)=\pi/(8\ln n)+O((\ln n)^{-2})$.
-These substitutions prove \eqref{eq:mean-next} and the stated limit.
-\end{proof}
-
-\section{Causal factors and triangular truncation}
-\paragraph{Known horizon.}
-For any $T_n=LR$, the columns of $R$ are independent. Orthogonalize them
-from the last to the first, keeping the original index order, to obtain
-$R=JC$ with $J\T J=I_n$ and $C$ invertible lower triangular.
-Then $LJ=T_n C^{-1}$ is also lower triangular. Each column of $C$
-has its original norm, and $\norm{xJ}_2^2=xJJ\T x\T\le\norm{x}_2^2$
-for each row $x$ of $L$. Applied separately to the two constructions,
-this proves the last part of Theorem~\ref{thm:main}. For a known horizon,
-both multiplications can be
-performed causally. The argument gives no uniform memory bound as $n$ grows.
-
-\begin{corollary}\label{cor:schur}
-On complex $n\times n$ matrices equipped with the spectral norm, let
-$P_n(X)=T_n\circ X$ denote entrywise lower triangular truncation,
-including the diagonal, and let $P_n^{<}$ omit the diagonal. Then
-\[
- \norm{P_n}=\gamma_2(T_n)=A_n+\Theta(1/\ln n),\qquad
- \norm{P_n^{<}}=A_n+\Theta(1/\ln n).
-\]
-\end{corollary}
-\begin{proof}
-The Schur multiplier theorem \cite[Theorem~1.1]{dd}, by rescaling, identifies
-the induced norm with the infimum of the products of the maximal vector
-lengths in representations $(T_n)_{ij}=\langle u_i,v_j\rangle$.
-Only the span of $2n$ vectors is needed. For a real mask, concatenating the
-real and imaginary parts of each vector preserves its norm and takes
-the real part of each inner product, leaving the entries unchanged.
-Conversely a real representation is also complex. This proves the first
-equality. For $n\ge2$ extract rows $2,\ldots,n$ and columns $1,\ldots,n-1$.
-Strict truncation acts on this block by $P_{n-1}$ and gives zero elsewhere.
-Extraction is contractive and zero extension is isometric, giving both norm
-inequalities and hence equality with $\norm{P_{n-1}}$.
-Finally $A_{n-1}-A_n=O(1/n)$.
-\end{proof}
-
-\section{Finite horizons}
-We give a small deterministic comparison of specific feasible
-factorizations, reporting the costs before squaring.
+\section{Finite comparisons for the earlier constructions}\label{app:finite}
+We reproduce the finite comparison of \cite{v1}, reporting costs before
+squaring. The two corrected block constructions here are distinct from
+the rotations of Section~\ref{sec:rotation}.
 For NSR we use the lower triangular Toeplitz square root $M$ with subdiagonal
 coefficients $4^{-k}\binom{2k}{k}$, $k\ge0$. Thus $M^2=T_n$ by the series
 for $(1-z)^{-1/2}$. Normalize the columns of $M$ to obtain $R$, and set
 $L=T_nR^{-1}$.
 
-As a second comparison, use the central block with
+For the rectangle construction, take $N=n+2m$ with
 $m=\lceil n/\sqrt{\ln n}\rceil$ and $d_i=\sqrt{a_{m+i}/\mu_N}$.
-This scale is nondecreasing. Correct $D^{-1}T_nD$ by summing rectangles
+Set $D=\diag(d_i)$. This scale is nondecreasing. Correct $D^{-1}T_nD$ by summing rectangles
 $\ind_{\{i>r\}}\ind_{\{j\le r\}}(d_{r+1}-d_r)/d_i$, $1\le r<n$.
 The sum telescopes. Balance the scaled block and each nonzero rectangle
 separately by making its maximal row and column lengths equal, then
@@ -770,33 +711,58 @@ Lemma~\ref{lem:upper}, $m=\lceil\ln n\rceil$ & 3.248998 & 3.177098\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:finite} reports the largest size in the original comparison.
-NSR gave smaller values in all 28 comparisons across those two costs,
-two correction constructions and seven sizes $4,16,64,128,256,512,1024$.
+Table~\ref{tab:finite} reports the largest size. NSR gave smaller values in all 28 comparisons across the two costs, two
+constructions and seven sizes $4,16,64,128,256,512,1024$.
+The separate clipped polar construction in Appendix~\ref{app:rms} gives
+an RMS cost of $2.959549$ at $n=1024$, $m=1$, versus $2.991357$ for NSR
+and a lower bound of $2.951554$ from \eqref{eq:lower}, as in \cite{mean}.
+These finite tests establish neither exact optimality nor a comparison
+over general private mechanisms.
+\paragraph{Sensitivity to row selection in the rotation test.}
+For a separate diagnostic, fix $(N,M,L)=(65\,536,63,1024)$ and define
+$\Delta_i=X_{ii}-\mu_N-C_0/(2\mu_N)$ using the finite weights.
+Let $S_{81}$ consist of the nearest integers to the 81 equally spaced
+points from $0.03N$ to $0.97N$ inclusive. Add the indices
+$1,6,N-5,N$ to obtain $S_{85}$. The two middle additions are the retained
+boundaries for $m=5$. The following values are rounded to six decimals.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Diagnostic & Value\\
+\midrule
+Largest signed deviation on $S_{81}$ & $0.115670$\\
+Signed deviation at $i=6$ & $-0.449887$\\
+Signed deviation at $i=N-5$ & $1.334400$\\
+Largest absolute deviation on $S_{85}$, at $i=1$ & $1.949365$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The index attaining the displayed absolute maximum lies outside the
+retained block. Even inside that block, the right boundary alone exceeds
+the largest signed deviation in the original sample. This illustrates why
+the proof needs a bound uniform in the row index.
 
-The clipped polar construction of Section~\ref{sec:mean-next} gives a
-different mean-cost comparison. At $n=1024$, the prescribed choice
-$m=\lceil n/(\ln n)^4\rceil=1$ gives the feasible root mean square cost
-$2.959549$, compared with $2.991357$ for NSR. The exact variance lower bound
-\eqref{eq:variance} is $2.951554$ at this size. These are floating-point
-evaluations of explicit formulas, rounded to six decimal places; they do
-not identify the finite optimum. The reproduction code checks the full
-matrix product, retained column normalization, inverse kernel and trace
-identity at small sizes, and evaluates the feasible mean cost up to
-$n=16384$. The asymptotic coefficient follows from the proof above.
-Our result concerns a fixed horizon and two matrix costs, with no optimality
-claim over general private mechanisms.
+\clearpage
+\section*{Reproducibility}
+The source bundle includes the programs, their numerical output and pinned
+dependencies. Running \texttt{python3 code/run\_all.py} in the prepared
+environment executes seven Python checks in sequence. The first three reproduce
+the earlier factorizations, the comparison in Appendix~\ref{app:finite} and
+the two truncation conventions. The next two test the RMS argument.
+The final two implement the rotations independently. Three additional
+Node.js programs from \cite{mean} check the variance, the clipped product
+and the feasible RMS cost through $n=16\,384$ for the last calculation.
+
+Several intentionally incorrect variants serve as controls. The checks detect
+a reversed sign in the commutator correction, omission of the first-harmonic
+compensation, an even shift in the sign relation, and failure to reverse the
+retained columns. The large product check uses the same selected indices on
+both sides of \eqref{eq:factor}. The proof of the uniform bound uses no
+numerical extrapolation.
 
 \section*{Author contributions and AI use}
-Zhonghan Wang directed the research, set the objectives and verification
-criteria, and takes responsibility for the manuscript. OpenAI Codex assisted
-with the derivations, computational checks, literature review and drafting
-of version 1.0.0. Google Gemini provided a separate review of that version's
-main proof. The December 22 revision was developed with ChatGPT: separate
-agents derived and cross-checked the exact diagonal variance, the matching
-mean-cost construction and its analytic estimates; the coordinating agent
-integrated the proofs and ran the accompanying computations. These checks
-were conducted within the same research session.
+Zhonghan Wang directed the research, set the objectives and verification criteria, reviewed and understood the arguments and results, and takes responsibility for the manuscript. OpenAI ChatGPT assisted with the variance identity and RMS construction in the intermediate revision and with the two spectral rotations in this version. OpenAI Codex assisted with derivations, quantitative estimates, code, literature checks, drafting and verification. Google Gemini separately reviewed the original version's main proof.
+
 \begin{thebibliography}{9}
 \bibitem{dd}
 K.~R. Davidson and A.~P. Donsig.
@@ -822,5 +788,18 @@ circulant and applications}. \emph{SIAM J. Matrix Anal. Appl.}
 W.~Zhou.
 \href{https://doi.org/10.1002/nla.2045}{Triangular truncation and its extremal matrices}.
 \emph{Numer. Linear Algebra Appl.} 23, 642--655, 2016.
+\bibitem{v1}
+Z.~Wang.
+\href{https://doi.org/10.5281/zenodo.25467550}{Sharp additive constants for
+prefix matrix factorizations and triangular truncation}.
+Version 1.0.0, 21 December 2026.
+\bibitem{fujita}
+Y.~Fujita.
+\href{https://www.alphaxiv.org/abs/2612.random-triangular-truncation}{Random
+triangular truncation with sharp leading constant and convergence rates
+for a single reused block order}. Preprint, December 2026.
+\bibitem{mean}
+Z.~Wang. \href{https://github.com/Wangzhonghan311/prefix-factorizations/commit/ad919caa040899627290031de79aa74ac94f93a1}{Determine the exact pi/8 next term for the mean factorization cost}.
+Intermediate revision, 22 December 2026.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,75 @@
+=== verify ===
+python 3.14.10 numpy 2.5.5 tolerance 5e-10
+untrimmed sizes 67 trimmed pairs 255 checks 33
+largest residuals [('V', 8.306700746802188e-14), ('U', 8.242945619927604e-14), ('singular_values', 5.684341886080802e-14), ('reflection', 2.6645352591003757e-14), ('T', 1.528707968109627e-14), ('difference', 1.3632324435963739e-14), ('compressed_triangular_left', 1.0734784363233259e-14), ('dual_witness', 1.0658141036401503e-14)]
+rejected mutations {'wrong angle phase': 0.8021243143691545, 'wrong derivative sign': 1.2944271909999159, 'dropped diagonal correction': 0.029248069039250257, 'off-by-one rectangle': 0.060870464633966725, 'wrong sign in negative coordinates': 0.2254509885866781}
+n 64 mu-analytic 0.01441742025 normalized_by_log_n/n 0.2218660
+n 1024 mu-analytic 0.00133137268 normalized_by_log_n/n 0.1966863
+n 16384 mu-analytic 0.0001101413216 normalized_by_log_n/n 0.1859588
+n 262144 mu-analytic 8.567138763e-06 normalized_by_log_n/n 0.1800022
+n 1048576 mu-analytic 2.352199072e-06 normalized_by_log_n/n 0.1779174
+=== validate ===
+3.14.10 1.14.0 2.5.5
+Scaling and correction bounds: 7 identities PASS, wrong cubic sign rejected
+4356 exact signed tests PASS, switched arguments rejected
+n NSR_max NSR_rms rect_QR_max rect_QR_rms rate_QR_max rate_QR_rms residual
+4 1.3694335255 1.3192832641 1.4418539586 1.3557011303 1.7335866377 1.5723651842 1.8e-15
+16 1.7832582158 1.7090874658 1.8502137443 1.7595983623 2.1148984732 2.0048668502 1.8e-15
+64 2.2117689434 2.1277017444 2.2635825962 2.1813484902 2.4824005148 2.3906148781 4e-15
+128 2.4279342414 2.3416650179 2.4724638326 2.3946741266 2.6663780555 2.5803730614 6.2e-15
+256 2.6449607416 2.5572645123 2.6820892995 2.6085327656 2.8573610256 2.7760938588 1.4e-14
+512 2.8626138005 2.7739411207 2.8936510348 2.8236070436 3.0517831790 2.9750011382 2.8e-14
+1024 3.0807440720 2.9913565672 3.1064084685 3.0393739189 3.2489980237 3.1770979354 4.8e-14
+=== truncation ===
+40 complex cases PASS. Diagonal and conjugation errors detected.
+=== rms ===
+n,padding,var(b_N),commutator/n,full_cost-mu_N^2,central_cost-mu_N^2
+32 1 0.2040984750 0.0225168839 0.4266563245 0.2182168835
+64 1 0.2202955190 0.0267746324 0.3698717852 0.2458049171
+128 1 0.2314015962 0.0309923241 0.3369480781 0.2640414788
+256 1 0.2386457486 0.0349895317 0.3183292559 0.2760069790
+512 1 0.2432040020 0.0386649632 0.3083296700 0.2840300972
+1024 1 0.2459964527 0.0419827351 0.3034641220 0.2896465442
+2048 1 0.2476721804 0.0449482403 0.3015874983 0.2937964431
+N,m,var(b_N),clipped_trace_over_N_minus_mu_N_squared,var_formula_abs_error
+10000 2 0.249352302900 0.248961416611 1.72e-15
+100000 6 0.249905914670 0.249771406576 1.44e-14
+1000000 28 0.249987122490 0.249919270611 1.03e-13
+10000000 149 0.249998311629 0.249960140147 3.53e-13
+=== multilayer ===
+n=15 m=2 N=19 correction/n=0.014429873 worst_residual=4.228e-15 wrong_sign_error=0.02886
+n=32 m=5 N=42 correction/n=0.012898852 worst_residual=6.287e-15 wrong_sign_error=0.025798
+n=63 m=9 N=81 correction/n=0.012486692 worst_residual=3.611e-14 wrong_sign_error=0.024973
+n=128 m=23 N=174 correction/n=0.010492278 worst_residual=5.33e-14 wrong_sign_error=0.020985
+n=257 m=37 N=331 correction/n=0.010665276 worst_residual=6.189e-14 wrong_sign_error=0.021331
+=== rotations ===
+N=     64 M=  3 L=   12 rows=64 full_PSD=True shift_ratio=0.60294 c0=0.225178220 max_profile_err=0.53148 max_high_lin_err=0.192524 max_high_shift_err=0.15172 max_low_remainder=0.0205841 max_high_remainder=0.249647 sample_max_abs_deviation=0.670744
+N=    127 M=  6 L=   32 rows=127 full_PSD=True shift_ratio=0.65164 c0=0.233271571 max_profile_err=0.625855 max_high_lin_err=0.22937 max_high_shift_err=0.135521 max_low_remainder=0.03247 max_high_remainder=0.645608 sample_max_abs_deviation=1.04309
+N=    128 M=  7 L=   32 rows=128 full_PSD=True shift_ratio=0.651 c0=0.237409534 max_profile_err=0.537739 max_high_lin_err=0.237967 max_high_shift_err=0.15503 max_low_remainder=0.0465472 max_high_remainder=0.77576 sample_max_abs_deviation=1.31868
+N=    256 M=  9 L=   64 rows=256 full_PSD=True shift_ratio=0.68246 c0=0.239904363 max_profile_err=0.689581 max_high_lin_err=0.264053 max_high_shift_err=0.124934 max_low_remainder=0.0499079 max_high_remainder=1.02418 sample_max_abs_deviation=1.58858
+N=   1024 M= 15 L=  100 rows=85 full_PSD=False shift_ratio=0.68563 c0=0.243675945 max_profile_err=0.983538 max_high_lin_err=0.22527 max_high_shift_err=0.0807572 max_low_remainder=0.0570986 max_high_remainder=0.460894 sample_max_abs_deviation=1.07838
+N=   4096 M= 27 L=  256 rows=85 full_PSD=False shift_ratio=0.71792 c0=0.246382957 max_profile_err=1.24749 max_high_lin_err=0.391315 max_high_shift_err=0.058254 max_low_remainder=0.0680255 max_high_remainder=0.441879 sample_max_abs_deviation=1.26928
+N=  16384 M= 39 L=  512 rows=85 full_PSD=False shift_ratio=0.73501 c0=0.247467501 max_profile_err=1.57548 max_high_lin_err=0.585387 max_high_shift_err=0.0406184 max_low_remainder=0.0688027 max_high_remainder=0.334979 sample_max_abs_deviation=1.45749
+N=  65536 M= 63 L= 1024 rows=85 full_PSD=False shift_ratio=0.75005 c0=0.248416986 max_profile_err=1.86723 max_high_lin_err=0.762192 max_high_shift_err=0.0310118 max_low_remainder=0.0748349 max_high_remainder=0.305571 sample_max_abs_deviation=1.94937
+All exact-identity floating-point replays passed.
+=== crosscheck ===
+variance: cases 70 worst error, n: (np.float64(5.42343947529389e-14), 512)
+N=64 exact_weights=False rows=64 max_product_error=6.994e-15 low_error=1.943e-16
+N=64 exact_weights=True rows=64 max_product_error=7.105e-15 low_error=1.388e-16
+N=127 exact_weights=False rows=127 max_product_error=1.665e-14 low_error=2.776e-16
+N=127 exact_weights=True rows=127 max_product_error=1.61e-14 low_error=1.943e-16
+N=256 exact_weights=False rows=256 max_product_error=2.043e-14 low_error=1.665e-16
+N=256 exact_weights=True rows=256 max_product_error=2.098e-14 low_error=1.665e-16
+N=513 exact_weights=False rows=513 max_product_error=7.518e-14 low_error=4.857e-16
+N=513 exact_weights=True rows=513 max_product_error=7.491e-14 low_error=6.384e-16
+N=1024 exact_weights=False rows=1024 max_product_error=1.482e-13 low_error=2.22e-15
+N=1024 exact_weights=True rows=1024 max_product_error=1.47e-13 low_error=2.165e-15
+N=65536 exact_weights=False rows=85 max_product_error=7.25e-12 low_error=2.22e-15
+  test padding m=5, deviations at m+1,N-m: -0.449887500326, 1.334400406713
+  max signed on original 81 rows: 0.115670084712
+  max abs on all 85 rows: 1.949365102308 at i=1
+N=65536 exact_weights=True rows=85 max_product_error=7.247e-12 low_error=2.22e-15
+  test padding m=5, deviations at m+1,N-m: -0.449887475358, 1.334400393598
+  max signed on original 81 rows: 0.115670086514
+  max abs on all 85 rows: 1.949365087054 at i=1
+All seven scripts passed.

@@ -164,7 +164,7 @@ print("largest residuals", sorted(worst.items(), key=lambda t: -t[1])[:8])
 print("rejected mutations", mutations)
 if len(mutations)!=5:
     raise RuntimeError("missing negative controls")
-# Check (1) directly using the singular values only. This is not a proof.
+# Check the normalized nuclear norm in (2) from singular values alone.
 constant = (np.euler_gamma+log(16/pi))/pi
 for n in (64,1024,16384,262144,1048576):
     total = 0.
